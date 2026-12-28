@@ -3,357 +3,375 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Andrei & Andreea</title>
+<title>Andrei &amp; Andreea</title>
+<meta name="description" content="Invitație la nunta lui Andrei și Andreea, 12 iunie 2027, Constanța">
+<meta name="theme-color" content="#1f3a2d">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Pinyon+Script&display=swap" rel="stylesheet">
 <style>
   :root {
-    --verde: #3f5233;
-    --verde-deschis: #7d8c6a;
-    --crem: #f3ead8;
-    --auriu: #b8975a;
-    --text: #3a3a32;
-    --alb: #fdfbf6;
+    --verde: #1f3a2d;
+    --frunza: #4c6a39;
+    --petala: #fbfcf7;
+    --salvie: #dde6d6;
+    --contur: #a9b9a2;
+    --galben: #e9b21d;
+    --text: #24352b;
+    --script: 'Pinyon Script', cursive;
+    --serif: 'EB Garamond', Georgia, serif;
   }
   * { box-sizing: border-box; }
   body {
     margin: 0;
-    background: var(--alb);
-    color: var(--text);
-    font-family: 'Cormorant Garamond', Georgia, serif;
-    font-size: 19px;
-    line-height: 1.5;
-    position: relative;
-    overflow-x: hidden;
-  }
-  .corner {
-    position: absolute;
-    width: 300px;
-    height: 420px;
-    pointer-events: none;
-    z-index: 0;
-  }
-  .corner.tl { top: 0; left: 0; }
-  .corner.br { bottom: 0; right: 0; }
-  .card {
-    position: relative;
-    z-index: 1;
-    max-width: 640px;
-    margin: 0 auto;
-    padding: 48px 28px 40px;
-    text-align: center;
-    background: radial-gradient(circle at 15% 10%, var(--crem) 0, transparent 45%),
-                radial-gradient(circle at 90% 95%, var(--crem) 0, transparent 40%);
-  }
-  .top-lily { width: 90px; height: auto; display: block; margin: 0 auto; }
-  h1.nume {
-    font-family: 'Great Vibes', cursive;
-    font-weight: 400;
-    color: var(--verde);
-    font-size: 64px;
-    margin: 18px 0 0;
-    line-height: 1.1;
-  }
-  .sep {
-    font-family: 'Great Vibes', cursive;
-    color: var(--auriu);
-    font-size: 36px;
-    margin: -6px 0;
-  }
-  .text { font-style: italic; margin: 26px 0 18px; font-size: 21px; }
-  .parinti { margin: 6px 0; letter-spacing: .04em; }
-  .parinti b { font-weight: 600; letter-spacing: .12em; color: var(--verde); }
-  .linie {
-    width: 120px; height: 1px; background: var(--auriu);
-    margin: 30px auto;
-  }
-  .data {
-    font-family: 'Great Vibes', cursive;
-    color: var(--verde);
-    font-size: 52px;
-    margin: 0;
-  }
-  .titlu {
-    font-weight: 600;
-    letter-spacing: .22em;
-    color: var(--verde);
-    font-size: 18px;
-    margin: 28px 0 4px;
-  }
-  .locatie { margin: 0; font-size: 20px; }
-  .ora { color: var(--auriu); font-weight: 600; letter-spacing: .08em; }
-  .final { font-style: italic; font-size: 24px; color: var(--verde); margin: 34px 0 0; }
-
-  form {
-    margin: 40px auto 0;
-    max-width: 440px;
-    background: #fffdf7;
-    border: 1px solid var(--auriu);
-    border-radius: 6px;
-    padding: 28px 24px;
-    text-align: left;
-  }
-  form h2, .success h2 {
-    font-family: 'Great Vibes', cursive;
-    font-weight: 400;
-    color: var(--verde);
-    font-size: 42px;
-    margin: 0 0 8px;
-    text-align: center;
-  }
-  form p.hint { text-align: center; margin: 0 0 18px; font-style: italic; font-size: 18px; }
-  label { display: block; font-size: 17px; letter-spacing: .05em; margin: 14px 0 6px; color: var(--verde); }
-  input, select, textarea {
-    width: 100%;
-    font: inherit;
-    font-size: 18px;
-    padding: 10px 12px;
-    border: 1px solid #cdbf9e;
-    border-radius: 4px;
-    background: #fff;
-    color: var(--text);
-  }
-  input:focus, select:focus, textarea:focus { outline: 2px solid var(--verde-deschis); border-color: transparent; }
-  .radio { display: flex; gap: 12px; }
-  .radio label {
-    flex: 1; margin: 0; cursor: pointer;
-    border: 1px solid #cdbf9e; border-radius: 4px;
-    padding: 10px; text-align: center; background: #fff;
-  }
-  .stack { display: flex; flex-direction: column; gap: 8px; }
-  .stack label {
-    margin: 0; cursor: pointer; text-align: left;
-    border: 1px solid #cdbf9e; border-radius: 4px;
-    padding: 10px; background: #fff; font-size: 18px; letter-spacing: 0;
-  }
-  .radio input, .stack input { width: auto; margin-right: 6px; }
-  .hidden { display: none; }
-  button {
-    margin-top: 22px;
-    width: 100%;
-    padding: 14px;
-    font: inherit;
-    font-size: 20px;
-    letter-spacing: .12em;
-    color: #fffdf7;
     background: var(--verde);
-    border: none;
-    border-radius: 4px;
-    cursor: pointer;
+    color: var(--text);
+    font: 400 20px/1.5 var(--serif);
+    overflow-x: clip;
   }
-  button:hover { background: #2f3f24; }
-  button:disabled { opacity: .6; cursor: wait; }
-  .note { font-size: 15px; font-style: italic; text-align: center; margin-top: 14px; color: #6a6a5e; min-height: 1em; }
-  .success {
-    margin: 40px auto 0;
-    max-width: 440px;
-    background: #fffdf7;
-    border: 1px solid var(--auriu);
-    border-radius: 6px;
-    padding: 40px 24px;
-  }
-  .success p { font-size: 21px; font-style: italic; margin: 16px 0 0; }
-  .contact { margin-top: 30px; font-size: 18px; }
-  .contact a { color: var(--verde); text-decoration: none; border-bottom: 1px dotted var(--auriu); }
+  h1, h2, h3, p { margin: 0; font-weight: 400; }
+  a { color: inherit; }
+  :focus-visible { outline: 3px solid var(--galben); outline-offset: 3px; }
+  .hidden { display: none !important; }
+  .defs { position: absolute; width: 0; height: 0; }
 
-  .harta {
-    display: inline-block;
-    margin-top: 8px;
-    font-size: 17px;
-    letter-spacing: .05em;
-    color: var(--verde);
-    text-decoration: none;
-    border-bottom: 1px dotted var(--auriu);
-  }
-  .harta:hover { color: var(--auriu); }
-
+  /* ---------- Limba ---------- */
   .lang-switch {
-    position: absolute;
-    top: 14px;
-    right: 14px;
-    z-index: 2;
-    display: flex;
-    border: 1px solid var(--auriu);
-    border-radius: 4px;
-    overflow: hidden;
-    background: #fffdf7;
+    position: absolute; top: 14px; right: 14px; z-index: 20;
+    display: flex; gap: 2px; padding: 3px;
+    background: var(--petala); border-radius: 999px;
+    box-shadow: 0 1px 6px rgba(20,40,30,.25);
   }
   .lang-switch button {
-    margin: 0;
-    width: auto;
-    padding: 6px 10px;
-    font-size: 15px;
-    letter-spacing: .08em;
-    color: var(--verde);
-    background: transparent;
-    border-radius: 0;
+    display: flex; align-items: center; gap: 7px;
+    min-height: 38px; padding: 0 13px;
+    font: 500 16px/1 var(--serif); color: var(--text);
+    background: none; border: 0; border-radius: 999px; cursor: pointer;
   }
-  .lang-switch button:hover { background: var(--crem); }
-  .lang-switch button.activ { background: var(--verde); color: #fffdf7; }
+  .lang-switch button.activ { background: var(--salvie); }
+  .lang-switch svg { width: 20px; height: 14px; border-radius: 2px; }
 
-  @media (max-width: 600px) {
-    .corner { width: 170px; height: 240px; opacity: .85; }
-    h1.nume { font-size: 52px; }
-    .data { font-size: 42px; }
+  /* ---------- Foile care se deschid la derulare ---------- */
+  .foaie { position: sticky; top: 0; overflow: hidden; }
+  .foaie + .foaie {
+    border-radius: 50% 50% 0 0 / calc(var(--arc, 0) * 20vh) calc(var(--arc, 0) * 20vh) 0 0;
+  }
+  #rsvp-foaie { position: relative; }
+
+  /* ---------- Coperta ---------- */
+  .coperta {
+    height: 100vh; height: 100svh; min-height: 560px;
+    background: radial-gradient(ellipse at 50% 75%, #35573f 0, var(--verde) 65%);
+    color: var(--petala);
+  }
+  .nume {
+    position: absolute; z-index: 2; left: 0; right: 0; top: 11%;
+    text-align: center;
+    font: 400 clamp(68px, 21vw, 104px)/.95 var(--script);
+  }
+  .nume span { display: block; }
+  .nume .si { font-size: .55em; line-height: 1; color: var(--galben); }
+  .buchet {
+    position: absolute; left: 50%; bottom: -5%;
+    height: 63%; width: auto; transform: translateX(-50%);
+    overflow: visible;
+  }
+  .buchet .creste { animation: creste 1.800s cubic-bezier(.2,.7,.2,1) both; }
+  .buchet .creste:nth-child(2) { animation-delay: .15s; }
+  .buchet .creste:nth-child(3) { animation-delay: .3s; }
+  .buchet .creste:nth-child(4) { animation-delay: .45s; }
+  @keyframes creste { from { transform: translateY(520px); } to { transform: none; } }
+  .deruleaza {
+    position: absolute; z-index: 3; left: 0; right: 0; bottom: 0;
+    padding: 70px 20px 22px; text-align: center; font-size: 19px; font-style: italic;
+    background: linear-gradient(transparent, var(--verde) 62%);
   }
 
-  body.confirmat .corner,
-  body.confirmat .card > *:not(#success-view) { display: none; }
-  body.confirmat .card { max-width: 100%; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 20px; background: var(--alb); }
-  body.confirmat #success-view { margin: 0; max-width: 520px; width: 100%; }
-  body.confirmat .lang-switch { top: 14px; }
+  /* ---------- 1. Invitatia ---------- */
+  .invitatie { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; background: var(--petala); padding: 20vh 26px 16vh; text-align: center; }
+  .intro { max-width: 21em; margin: 0 auto; font-size: clamp(25px, 6.4vw, 34px); line-height: 1.38; text-wrap: balance; }
+  .familii { max-width: 760px; width: 100%; margin: 60px auto 0; display: grid; gap: 34px; }
+  .familie b { display: block; font-weight: 500; font-size: 27px; letter-spacing: .06em; line-height: 1.3; }
+  .familie span { font-size: 21px; }
+  .nasi-text { display: block; font-style: italic; margin-bottom: 6px; }
+
+  /* ---------- 2. Data si locurile ---------- */
+  .ziua { background: var(--salvie); padding: 0 26px 17vh; }
+  .data-scena { position: relative; height: 78vh; height: 78svh; min-height: 470px; display: grid; place-items: center; --drum: 9vw; clip-path: inset(-100vh -100vw -150px -100vw); }
+  .data {
+    position: relative; z-index: 1; text-align: center;
+    font-size: clamp(33px, 9vw, 60px); line-height: 1.1;
+    opacity: calc(var(--deschis, 1) * 1.600 - .6);
+  }
+  .data .zi { display: block; font-size: 3.700em; line-height: .86; font-feature-settings: "lnum"; }
+  .petala-stanga, .petala-dreapta { position: absolute; z-index: 2; bottom: -14%; height: 98%; width: auto; overflow: visible; }
+  .petala-stanga  { left: 50%;  transform: translateX(calc(-62% - var(--deschis, 1) * var(--drum))) rotate(calc(var(--deschis, 1) * -13deg)); transform-origin: 50% 100%; }
+  .petala-dreapta { right: 50%; transform: translateX(calc(62% + var(--deschis, 1) * var(--drum))) rotate(calc(var(--deschis, 1) * 13deg)); transform-origin: 50% 100%; }
+  .program { position: relative; z-index: 3; max-width: 820px; margin: 0 auto; background: var(--petala); padding: 8px 26px; border-radius: 22px; text-align: center; }
+  .moment { padding: 32px 0; }
+  .moment + .moment { border-top: 1px solid var(--contur); }
+  .ora { font-size: 50px; line-height: 1; font-feature-settings: "lnum"; }
+  .titlu { font-size: 29px; line-height: 1.2; margin: 12px 0 6px; }
+  .legatura, .cal a, .cal button {
+    display: inline-flex; align-items: center; gap: 8px; min-height: 46px; margin-top: 12px;
+    font: 500 19px/1.2 var(--serif); color: var(--verde);
+    text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px;
+  }
+  .ic { width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.500; }
+  .cal { max-width: 820px; margin: 44px auto 0; text-align: center; }
+  .cal p { font-size: 24px; }
+  .cal div { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 4px; }
+  .cal a, .cal button {
+    padding: 0 24px; border: 1px solid var(--verde); border-radius: 999px;
+    background: none; text-decoration: none; cursor: pointer;
+  }
+  .cal a:hover, .cal button:hover { background: var(--verde); color: var(--petala); }
+  .final { margin-top: 56px; text-align: center; font-size: clamp(29px, 7vw, 40px); font-style: italic; }
+
+  /* ---------- 3. Confirmarea ---------- */
+  .confirmare { background: var(--verde); color: var(--petala); padding: 21vh 18px 60px; min-height: 100vh; }
+  .confirmare h2 { text-align: center; font-size: clamp(39px, 10vw, 60px); line-height: 1.1; }
+  .hint { text-align: center; margin-top: 10px; font-size: 21px; font-style: italic; }
+  form { max-width: 540px; margin: 38px auto 0; padding: 14px 24px 30px; background: var(--petala); color: var(--text); border-radius: 22px; }
+  fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+  form fieldset { margin-top: 24px; }
+  fieldset .eticheta { margin-top: 0; }
+  .eticheta { display: block; padding: 0; margin: 24px 0 8px; font-weight: 500; font-size: 20px; }
+  input[type=text], select, textarea {
+    width: 100%; min-height: 52px; padding: 10px 14px;
+    font: 400 20px/1.4 var(--serif); color: var(--text);
+    background: #fff; border: 1px solid #7f9279; border-radius: 10px;
+  }
+  textarea { display: block; resize: vertical; }
+  ::placeholder { color: #66776b; opacity: 1; }
+  .optiuni { display: grid; gap: 8px; }
+  .optiuni.doua { grid-template-columns: 1fr 1fr; }
+  .optiuni label {
+    display: flex; align-items: center; gap: 11px; min-height: 52px; padding: 9px 14px;
+    line-height: 1.25; background: #fff; border: 1px solid #7f9279; border-radius: 10px; cursor: pointer;
+  }
+  .optiuni input { width: 19px; height: 19px; margin: 0; flex: none; accent-color: var(--verde); }
+  .optiuni label:has(:checked) { background: var(--salvie); border-color: var(--verde); }
+  #trimite {
+    width: 100%; min-height: 58px; margin-top: 30px; padding: 10px 20px;
+    font: 500 22px/1.2 var(--serif); color: var(--petala); background: var(--verde);
+    border: 0; border-radius: 10px; cursor: pointer;
+  }
+  #trimite:hover { background: var(--frunza); }
+  #trimite:disabled { opacity: .65; cursor: wait; }
+  .nota { text-align: center; }
+  .nota:not(:empty) { margin-top: 14px; }
+  .contact { margin-top: 42px; text-align: center; }
+  .contact div { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px 30px; }
+  .contact a { display: inline-flex; align-items: center; min-height: 44px; text-underline-offset: 5px; text-decoration-thickness: 1px; }
+
+  /* ---------- Pagina de multumire ---------- */
+  #success-view {
+    min-height: 100vh; min-height: 100svh; padding: 80px 26px 60px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    text-align: center; color: var(--petala);
+    background: radial-gradient(ellipse at 50% 35%, #35573f 0, var(--verde) 65%);
+  }
+  #success-view svg { height: min(36vh, 330px); width: auto; }
+  #success-view h1 { font-size: clamp(50px, 14vw, 84px); line-height: 1.1; margin: 22px 0 14px; outline: none; }
+  #success-view p { max-width: 25em; font-size: 24px; line-height: 1.4; text-wrap: balance; }
+  #success-view p + p { margin-top: 12px; }
+
+  @media (min-width: 800px) {
+    .nume { left: 7vw; right: auto; top: 50%; transform: translateY(-54%); text-align: left; font-size: clamp(96px, 11.600vw, 200px); line-height: .84; }
+    .data-scena { --drum: min(26vw, 375px); }
+    .nume .si { padding-left: 1.300em; }
+    .nume span:last-child { padding-left: .25em; }
+    .buchet { left: auto; right: 3vw; height: 96%; bottom: -9%; transform: none; }
+    .deruleaza { text-align: left; padding: 0 0 34px 7vw; right: auto; background: none; }
+    .familii { grid-template-columns: 1fr 1fr; }
+    .familie.nasi { grid-column: 1 / -1; }
+    .program { text-align: left; max-width: 900px; display: grid; grid-template-columns: 1fr 1fr; padding: 14px 0; }
+    .moment { padding: 34px 44px; }
+    .moment + .moment { border-top: 0; border-left: 1px solid var(--contur); }
+    form { padding: 22px 44px 44px; }
+  }
+  @media (max-width: 520px) {
+    .optiuni.doua { grid-template-columns: 1fr; }
+    .optiuni label { min-height: 48px; padding: 7px 14px; font-size: 19px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .buchet .creste { animation: none; }
+  }
 </style>
 </head>
 <body>
 
 <div class="lang-switch" role="group" aria-label="Limbă / Language">
-  <button type="button" id="lang-ro" class="activ">RO</button>
-  <button type="button" id="lang-en">EN</button>
+  <button type="button" id="lang-ro" class="activ" aria-pressed="true">
+    <svg viewBox="0 0 30 20" aria-hidden="true"><path fill="#002b7f" d="M0 0h10v20H0z"/><path fill="#fcd116" d="M10 0h10v20H10z"/><path fill="#ce1126" d="M20 0h10v20H20z"/></svg>RO</button>
+  <button type="button" id="lang-en" aria-pressed="false">
+    <svg viewBox="0 0 30 20" aria-hidden="true"><path fill="#012169" d="M0 0h30v20H0z"/><path stroke="#fff" stroke-width="4" d="m0 0 30 20M30 0 0 20"/><path stroke="#c8102e" stroke-width="1.600" d="m0 0 30 20M30 0 0 20"/><path stroke="#fff" stroke-width="6.500" d="M15 0v20M0 10h30"/><path stroke="#c8102e" stroke-width="3.800" d="M15 0v20M0 10h30"/></svg>EN</button>
 </div>
 
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<!-- Desenul calei, refolosit in toata pagina -->
+<svg class="defs" aria-hidden="true">
   <defs>
-    <linearGradient id="spatha" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#e9e2cc"/>
-      <stop offset="0.5" stop-color="#fffdf6"/>
-      <stop offset="1" stop-color="#efe6cf"/>
-    </linearGradient>
+    <linearGradient id="g-in" x1=".2" y1="1" x2=".7" y2="0"><stop offset="0" stop-color="#8f9a55"/><stop offset=".28" stop-color="#dfe0bd"/><stop offset=".6" stop-color="#f8f7ec"/><stop offset="1" stop-color="#fff"/></linearGradient>
+    <linearGradient id="g-out" x1="0" y1="0" x2="1" y2=".25"><stop offset="0" stop-color="#d9dccb"/><stop offset=".3" stop-color="#fdfdf8"/><stop offset=".65" stop-color="#f3f3e8"/><stop offset="1" stop-color="#cdd2bd"/></linearGradient>
+    <linearGradient id="g-baza" x1="0" y1="0" x2="0" y2="1"><stop offset=".45" stop-color="#7f9a5c" stop-opacity="0"/><stop offset="1" stop-color="#6d8a4c"/></linearGradient>
+    <linearGradient id="g-spadix" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f6cf4a"/><stop offset=".5" stop-color="#e9b21d"/><stop offset="1" stop-color="#b97f0c"/></linearGradient>
+    <linearGradient id="g-tulpina" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8fab6a"/><stop offset="1" stop-color="#4c6a39"/></linearGradient>
+    <linearGradient id="g-frunza" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3f6a43"/><stop offset=".5" stop-color="#5d8a55"/><stop offset=".51" stop-color="#2f5538"/><stop offset="1" stop-color="#477349"/></linearGradient>
     <g id="cala">
-      <path d="M0,0 C-40,-14 -50,-72 -20,-120 Q0,-146 20,-120 C50,-72 40,-14 0,0 Z"
-            fill="url(#spatha)" stroke="#c8ae74" stroke-width="1"/>
-      <path d="M-14,-28 C-18,-60 -14,-92 -4,-118" fill="none" stroke="#d9c79a" stroke-width="1" opacity=".6"/>
-      <path d="M0,-4 L0,-112" stroke="#e3b93c" stroke-width="7" stroke-linecap="round"/>
-      <ellipse cx="0" cy="-114" rx="5" ry="9" fill="#d19f22"/>
+      <path d="M87,292 C94,420 92,640 78,980 L96,980 C110,640 110,420 103,292 Z" fill="url(#g-tulpina)"/>
+      <path d="M96,232 C52,204 22,160 26,112 C29,70 70,52 108,44 C140,37 160,26 178,4 C176,30 190,58 194,92 C199,146 150,208 96,232 Z" fill="url(#g-in)"/>
+      <path d="M178,4 C166,50 140,100 108,190" stroke="#d0d4b4" fill="none" opacity=".8"/>
+      <path d="M150,33 C140,70 122,110 102,180 M70,60 C76,100 86,130 98,180 M186,60 C170,110 140,150 112,190 M40,84 C52,120 74,150 94,185" stroke="#d8dcc2" stroke-width=".7" fill="none" opacity=".8"/>
+      <path d="M92,210 C96,170 104,130 112,96 C114,87 126,89 125,99 C121,138 114,176 108,212 Z" fill="url(#g-spadix)"/>
+      <path d="M26,112 C18,166 62,222 86,300 C90,306 100,306 104,300 C122,236 200,178 194,92 C190,140 154,172 118,180 C74,188 34,160 26,112 Z" fill="url(#g-out)"/>
+      <path d="M26,112 C18,166 62,222 86,300 C90,306 100,306 104,300 C122,236 200,178 194,92 C190,140 154,172 118,180 C74,188 34,160 26,112 Z" fill="url(#g-baza)"/>
+      <path d="M26,112 C34,160 74,188 118,180 C154,172 190,140 194,92" stroke="#fff" stroke-width="2.200" fill="none" stroke-linecap="round"/>
+      <path d="M60,182 C76,215 88,250 94,292 M120,186 C108,222 100,256 97,292 M158,170 C132,208 108,250 100,290" stroke="#bcc4a4" stroke-width=".8" fill="none" opacity=".7"/>
     </g>
     <g id="frunza">
-      <path d="M0,0 C22,-30 22,-82 0,-112 C-22,-82 -22,-30 0,0 Z" fill="#8b9a72"/>
-      <path d="M0,-6 L0,-100" stroke="#6f7f5c" stroke-width="1" fill="none"/>
-    </g>
-    <g id="buchet">
-      <path d="M30,420 C70,320 100,230 160,140" stroke="#6f7f5c" stroke-width="4" fill="none" stroke-linecap="round"/>
-      <path d="M40,300 C80,260 110,250 130,230" stroke="#7d8c6a" stroke-width="2.5" fill="none"/>
-      <use href="#frunza" transform="translate(68,340) rotate(-55) scale(1.2)"/>
-      <use href="#frunza" transform="translate(52,260) rotate(-75) scale(1.0)"/>
-      <use href="#frunza" transform="translate(120,300) rotate(40) scale(0.9)"/>
-      <use href="#frunza" transform="translate(100,190) rotate(-20) scale(0.8)"/>
-      <use href="#cala" transform="translate(160,140) rotate(-22) scale(0.95)"/>
-      <use href="#cala" transform="translate(100,235) rotate(22) scale(0.7)"/>
-      <use href="#cala" transform="translate(190,215) rotate(-55) scale(0.42)"/>
+      <path d="M0,0 C-14,-60 -88,-96 -78,-210 C-72,-290 -26,-340 0,-420 C26,-340 72,-290 78,-210 C88,-96 14,-60 0,0 Z" fill="url(#g-frunza)"/>
+      <path d="M0,-8 V-400 M0,-90 C-30,-120 -56,-160 -66,-215 M0,-90 C30,-120 56,-160 66,-215 M0,-170 C-24,-200 -44,-240 -52,-280 M0,-170 C24,-200 44,-240 52,-280" fill="none" stroke="#8fb184" stroke-width="1.200" opacity=".55"/>
+      <path d="M-5,-20 L-7,560 H7 L5,-20 Z" fill="url(#g-tulpina)"/>
     </g>
   </defs>
 </svg>
 
-<svg class="corner tl" viewBox="0 0 300 420" aria-hidden="true">
-  <use href="#buchet"/>
-</svg>
-<svg class="corner br" viewBox="0 0 300 420" aria-hidden="true">
-  <use href="#buchet" transform="rotate(180 150 210)"/>
-</svg>
+<main id="invitatia">
 
-<div class="card">
+  <!-- COPERTA -->
+  <section class="foaie coperta">
+    <h1 class="nume"><span>Andrei</span><span class="si">&amp;</span><span>Andreea</span></h1>
+    <svg class="buchet" viewBox="0 0 640 800" aria-hidden="true">
+      <g class="creste">
+        <use href="#frunza" transform="translate(250 640) rotate(-34) scale(1.050)"/>
+        <use href="#frunza" transform="translate(400 640) rotate(33) scale(1.050)"/>
+        <use href="#frunza" transform="translate(352 560) rotate(9) scale(1.100)"/>
+      </g>
+      <g class="creste"><use href="#cala" transform="translate(330 860) rotate(-21) scale(-1.080 1.080) translate(-88 -660)"/></g>
+      <g class="creste"><use href="#cala" transform="translate(330 860) rotate(19) scale(1.120) translate(-88 -640)"/></g>
+      <g class="creste"><use href="#cala" transform="translate(318 860) rotate(-2) scale(1.380) translate(-88 -470)"/></g>
+    </svg>
+    <p class="deruleaza" data-i18n="deruleaza">Derulați pentru a deschide invitația</p>
+  </section>
 
-  <svg class="top-lily" viewBox="-60 -150 120 165" aria-hidden="true">
-    <use href="#cala"/>
-  </svg>
+  <!-- 1. INVITATIA -->
+  <section class="foaie invitatie">
+    <p class="intro" data-i18n="intro"></p>
+    <div class="familii">
+      <p class="familie"><b>VIZIREANU</b><span data-i18n="p1"></span></p>
+      <p class="familie"><b>SARHOȘ</b><span data-i18n="p2"></span></p>
+      <p class="familie nasi"><span class="nasi-text" data-i18n="nasi"></span><b>DROBOTĂ</b><span data-i18n="p3"></span></p>
+    </div>
+  </section>
 
-  <h1 class="nume">Andrei</h1>
-  <div class="sep">&amp;</div>
-  <h1 class="nume" style="margin-top:0">Andreea</h1>
-
-  <p class="text" data-i18n="intro">Dragii noștri,<br>
-  vă invităm să ne bucurăm împreună și să sărbătorim căsătoria noastră, cu binecuvântarea părinților noștri</p>
-
-  <p class="parinti"><b>VIZIREANU</b><br><span data-i18n="p1">Stan și Nicoleta</span></p>
-  <p class="parinti"><b>SARHOȘ</b><br><span data-i18n="p2">Ion și Ioana</span></p>
-  <p class="parinti" style="margin-top:14px"><span data-i18n="nasi">și sub îndrumarea nașilor</span><br><b>DROBOTĂ</b><br><span data-i18n="p3">Ionuț și Florentina</span></p>
-
-  <div class="linie"></div>
-
-  <p class="data" data-i18n="dataNunta">12 Iunie 2027</p>
-
-  <p class="titlu" data-i18n="cununie">CUNUNIA RELIGIOASĂ</p>
-  <p class="locatie" data-i18n="locCununie">Biserica Ortodoxă „Sfinții Patru Martiri”<br>Faleza Nord, Constanța</p>
-  <a class="harta" data-i18n="harta" href="https://www.google.com/maps/place/Parohia+SF.+4+Martiri+De+La+Niculi%C5%A3el/@44.2105726,28.6438461,17z/data=!4m6!3m5!1s0x40bafa9e8d6256a7:0xb84df520df4a0946!8m2!3d44.2105712!4d28.6463889!16s%2Fg%2F1hc1tlkvb?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener">📍 Vezi harta</a>
-  <p class="ora" data-i18n="ora1">ORA 17:00</p>
-
-  <p class="titlu" data-i18n="petrecere">PETRECEREA</p>
-  <p class="locatie">Diplomatic Mamaia</p>
-  <a class="harta" data-i18n="harta" href="https://www.google.com/maps/place/Diplomatic+Mamaia/@44.2646416,28.6012637,14z/data=!4m6!3m5!1s0x40baf12fe764cde1:0x2e708df967a9539!8m2!3d44.2644691!4d28.6201171!16s%2Fg%2F11d_232s21?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener">📍 Vezi harta</a>
-  <p class="ora" data-i18n="ora2">ORA 19:30</p>
-
-  <p class="final" data-i18n="final">Vă așteptăm cu drag!</p>
-
-  <div id="form-view">
-    <form id="rsvp">
-      <h2 data-i18n="formTitlu">Confirmare prezență</h2>
-      <p class="hint" data-i18n="hint">Vă rugăm să confirmați până la 11 mai</p>
-
-      <label for="nume" data-i18n="lblNume">Numele dumneavoastră</label>
-      <input id="nume" name="nume" required placeholder="ex. Ion Popescu" data-i18n-placeholder="phNume">
-
-      <label data-i18n="lblVeniti">Veniți?</label>
-      <div class="radio">
-        <label><input type="radio" name="prezenta" value="Da"> <span data-i18n="da">Da, vom veni</span></label>
-        <label><input type="radio" name="prezenta" value="Nu"> <span data-i18n="nu">Din păcate, nu</span></label>
+  <!-- 2. DATA SI LOCURILE -->
+  <section class="foaie ziua">
+    <div class="data-scena">
+      <h2 class="data"><span class="zi">12</span><span data-i18n="luna"></span></h2>
+      <svg class="petala-stanga" viewBox="0 0 220 560" aria-hidden="true"><use href="#cala" transform="translate(220 0) scale(-1 1)"/></svg>
+      <svg class="petala-dreapta" viewBox="0 0 220 560" aria-hidden="true"><use href="#cala"/></svg>
+    </div>
+    <div class="program">
+      <div class="moment">
+        <p class="ora">17:00</p>
+        <h3 class="titlu" data-i18n="cununie"></h3>
+        <p data-i18n="locCununie"></p>
+        <a class="legatura" href="https://www.google.com/maps/place/Parohia+SF.+4+Martiri+De+La+Niculi%C5%A3el/@44.2105726,28.6438461,17z/data=!4m6!3m5!1s0x40bafa9e8d6256a7:0xb84df520df4a0946!8m2!3d44.2105712!4d28.6463889!16s%2Fg%2F1hc1tlkvb?entry=ttu&amp;g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 18s6-5.6 6-10A6 6 0 0 0 4 8c0 4.400 6 10 6 10Z"/><circle cx="10" cy="8" r="2.200"/></svg><span data-i18n="harta"></span></a>
       </div>
+      <div class="moment">
+        <p class="ora">19:30</p>
+        <h3 class="titlu" data-i18n="petrecere"></h3>
+        <p>Diplomatic Mamaia</p>
+        <a class="legatura" href="https://www.google.com/maps/place/Diplomatic+Mamaia/@44.2646416,28.6012637,14z/data=!4m6!3m5!1s0x40baf12fe764cde1:0x2e708df967a9539!8m2!3d44.2644691!4d28.6201171!16s%2Fg%2F11d_232s21?entry=ttu&amp;g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 18s6-5.6 6-10A6 6 0 0 0 4 8c0 4.400 6 10 6 10Z"/><circle cx="10" cy="8" r="2.200"/></svg><span data-i18n="harta"></span></a>
+      </div>
+    </div>
+    <div class="cal">
+      <p data-i18n="calendar"></p>
+      <div>
+        <a id="cal-google" href="#" target="_blank" rel="noopener">Google Calendar</a>
+        <button type="button" id="cal-apple">Apple Calendar</button>
+      </div>
+    </div>
+    <p class="final" data-i18n="final"></p>
+  </section>
+
+  <!-- 3. CONFIRMAREA -->
+  <section class="foaie confirmare" id="rsvp-foaie">
+    <h2 data-i18n="formTitlu"></h2>
+    <p class="hint" data-i18n="hint"></p>
+    <form id="rsvp">
+      <label class="eticheta" for="nume" data-i18n="lblNume"></label>
+      <input type="text" id="nume" name="nume" required autocomplete="name" data-i18n-placeholder="phNume">
+
+      <fieldset>
+        <legend class="eticheta" data-i18n="lblVeniti"></legend>
+        <div class="optiuni doua">
+          <label><input type="radio" name="prezenta" value="Da" required><span data-i18n="da"></span></label>
+          <label><input type="radio" name="prezenta" value="Nu"><span data-i18n="nu"></span></label>
+        </div>
+      </fieldset>
 
       <div id="bloc-insotitori">
-        <label for="insotitori" data-i18n="lblInsotitori">Numărul de persoane care vă vor însoți</label>
+        <label class="eticheta" for="insotitori" data-i18n="lblInsotitori"></label>
         <select id="insotitori" name="insotitori">
-          <option value="0" data-i18n="opt0">Doar eu</option>
-          <option value="1" data-i18n="opt1">1 persoană în plus</option>
-          <option value="2" data-i18n="opt2">2 persoane în plus</option>
-          <option value="3" data-i18n="opt3">3 persoane în plus</option>
-          <option value="4" data-i18n="opt4">4 persoane în plus</option>
+          <option value="0" data-i18n="opt0"></option>
+          <option value="1" data-i18n="opt1"></option>
+          <option value="2" data-i18n="opt2"></option>
+          <option value="3" data-i18n="opt3"></option>
+          <option value="4" data-i18n="opt4"></option>
         </select>
         <div id="insotitori-campuri"></div>
       </div>
 
-      <div id="alimentar-bloc">
-        <label data-i18n="lblAlimentar">Preferințe alimentare</label>
-        <div class="stack">
-          <label><input type="radio" name="alimentar" value="Fără restricții"> <span data-i18n="alFara">Fără restricții</span></label>
-          <label><input type="radio" name="alimentar" value="Vegetarian"> <span data-i18n="alVeg">Vegetarian</span></label>
-          <label><input type="radio" name="alimentar" value="Alergii / restricții"> <span data-i18n="alAlergii">Alergii / restricții (voi detalia mai jos)</span></label>
-          <label><input type="radio" name="alimentar" value="Other"> <span data-i18n="alAltele">Other:</span></label>
+      <fieldset id="alimentar-bloc">
+        <legend class="eticheta" data-i18n="lblAlimentar"></legend>
+        <div class="optiuni">
+          <label><input type="radio" name="alimentar" value="Fără restricții"><span data-i18n="alFara"></span></label>
+          <label><input type="radio" name="alimentar" value="Vegetarian"><span data-i18n="alVeg"></span></label>
+          <label><input type="radio" name="alimentar" value="Alergii / restricții"><span data-i18n="alAlergii"></span></label>
+          <label><input type="radio" name="alimentar" value="Other"><span data-i18n="alAltele"></span></label>
         </div>
-      </div>
+      </fieldset>
 
-      <div id="detalii-wrap" class="hidden">
-        <label for="detalii" id="detalii-label">Detalii</label>
+      <div id="detalii-wrap">
+        <label class="eticheta" for="detalii" id="detalii-label"></label>
         <textarea id="detalii" name="detalii" rows="3"></textarea>
       </div>
 
-      <button type="submit" id="trimite" data-i18n="btn">Trimite confirmarea</button>
-      <p class="note" id="nota"></p>
+      <button type="submit" id="trimite" data-i18n="btn"></button>
+      <p class="nota" id="nota" role="status"></p>
     </form>
-  </div>
+    <div class="contact">
+      <p data-i18n="sunati"></p>
+      <div>
+        <a href="tel:+447743766157">Andrei +44 7743 766157</a>
+        <a href="tel:+447724769801">Andreea +44 7724 769801</a>
+      </div>
+    </div>
+  </section>
+</main>
 
-  <div id="success-view" class="success hidden">
-    <h2 data-i18n="okTitlu">Mulțumim!</h2>
-    <p data-i18n="ok1">Confirmarea dumneavoastră a fost trimisă cu succes.</p>
-    <p data-i18n="ok2">Abia așteptăm să sărbătorim împreună cu dumneavoastră!</p>
-  </div>
-
-  <p class="contact"><span data-i18n="sunati">Sau sunați direct:</span><br>
-    <a href="tel:+447743766157">Andrei +44 7743 766157</a> &nbsp;|&nbsp;
-    <a href="tel:+447724769801">Andreea +44 7724 769801</a>
-  </p>
-
-</div>
+<!-- PAGINA DE MULTUMIRE -->
+<section id="success-view" class="hidden">
+  <svg viewBox="0 0 220 420" aria-hidden="true"><use href="#cala"/></svg>
+  <h1 id="ok-titlu" tabindex="-1" data-i18n="okTitlu"></h1>
+  <p id="ok-1" data-i18n="ok1"></p>
+  <p id="ok-2" data-i18n="ok2"></p>
+</section>
 
 <script>
   const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbx-LazuRUzil9LrzQxaqXyeFtStjeHsGsjVabQd_l0NdsdURZ-C0jyHSf5zd8N94sW6eg/exec';
 
   const T = {
     ro: {
+      deruleaza: 'Derulați pentru a deschide invitația',
       intro: 'Dragii noștri,<br>vă invităm să ne bucurăm împreună și să sărbătorim căsătoria noastră, cu binecuvântarea părinților noștri',
       p1: 'Stan și Nicoleta', p2: 'Ion și Ioana', nasi: 'și sub îndrumarea nașilor', p3: 'Ionuț și Florentina',
-      dataNunta: '12 Iunie 2027', cununie: 'CUNUNIA RELIGIOASĂ',
+      luna: 'Iunie 2027', cununie: 'Cununia religioasă',
       locCununie: 'Biserica Ortodoxă „Sfinții Patru Martiri”<br>Faleza Nord, Constanța',
-      harta: '📍 Vezi harta', ora1: 'ORA 17:00', petrecere: 'PETRECEREA', ora2: 'ORA 19:30',
-      final: 'Vă așteptăm cu drag!',
+      harta: 'Vezi harta', petrecere: 'Petrecerea',
+      calendar: 'Adaugă în calendar', final: 'Vă așteptăm cu drag!',
       formTitlu: 'Confirmare prezență', hint: 'Vă rugăm să confirmați până la 11 mai',
       lblNume: 'Numele dumneavoastră', phNume: 'ex. Ion Popescu',
       lblVeniti: 'Veniți?', da: 'Da, vom veni', nu: 'Din păcate, nu',
@@ -362,19 +380,22 @@
       insotitorLabel: 'Numele persoanei', insotitorPh: 'Nume și prenume',
       lblAlimentar: 'Preferințe alimentare',
       alFara: 'Fără restricții', alVeg: 'Vegetarian', alAlergii: 'Alergii / restricții (voi detalia mai jos)', alAltele: 'Other:',
-      detaliiAlergii: 'Vă rugăm să detaliați alergiile sau restricțiile', detaliiAltele: 'Vă rugăm să specificați', detalii: 'Detalii',
+      detaliiAlergii: 'Vă rugăm să detaliați alergiile sau restricțiile', detaliiAltele: 'Vă rugăm să specificați',
       btn: 'Trimite confirmarea', trimitere: 'Se trimite...', eroare: 'A apărut o problemă. Vă rugăm să încercați din nou.',
       okTitlu: 'Mulțumim!', ok1: 'Confirmarea dumneavoastră a fost trimisă cu succes.', ok2: 'Abia așteptăm să sărbătorim împreună cu dumneavoastră!',
       refuzTitlu: 'Vă mulțumim!', refuz1: 'Am primit răspunsul dumneavoastră.', refuz2: 'Vă doream prezența, dar înțelegem. Vă mulțumim că ne-ați anunțat și vă trimitem toată dragostea noastră!',
-      sunati: 'Sau sunați direct:'
+      sunati: 'Sau sunați direct:',
+      evTitlu: 'Nunta Andrei & Andreea',
+      evDetalii: 'Cununia religioasă: ora 17:00, Biserica Ortodoxă „Sfinții Patru Martiri”, Faleza Nord, Constanța. Petrecerea: ora 19:30, Diplomatic Mamaia.'
     },
     en: {
+      deruleaza: 'Scroll to open the invitation',
       intro: 'Dear friends,<br>we invite you to join us in celebrating our marriage, with the blessing of our parents',
       p1: 'Stan and Nicoleta', p2: 'Ion and Ioana', nasi: 'and under the guidance of our godparents', p3: 'Ionuț and Florentina',
-      dataNunta: '12 June 2027', cununie: 'RELIGIOUS CEREMONY',
-      locCununie: 'Orthodox Church "The Holy Four Martyrs"<br>Faleza Nord, Constanța, Romania',
-      harta: '📍 View map', ora1: 'TIME 17:00', petrecere: 'RECEPTION', ora2: 'TIME 19:30',
-      final: 'We look forward to celebrating with you!',
+      luna: 'June 2027', cununie: 'Religious ceremony',
+      locCununie: 'Orthodox Church “The Holy Four Martyrs”<br>Faleza Nord, Constanța, Romania',
+      harta: 'View map', petrecere: 'Reception',
+      calendar: 'Add to calendar', final: 'We look forward to celebrating with you!',
       formTitlu: 'RSVP', hint: 'Please confirm by 11 May',
       lblNume: 'Your name', phNume: 'e.g. John Smith',
       lblVeniti: 'Will you attend?', da: 'Yes, we will come', nu: 'Unfortunately, no',
@@ -383,138 +404,177 @@
       insotitorLabel: 'Name of guest', insotitorPh: 'First and last name',
       lblAlimentar: 'Food preferences',
       alFara: 'No restrictions', alVeg: 'Vegetarian', alAlergii: 'Allergies / restrictions (details below)', alAltele: 'Other:',
-      detaliiAlergii: 'Please describe your allergies or restrictions', detaliiAltele: 'Please specify', detalii: 'Details',
+      detaliiAlergii: 'Please describe your allergies or restrictions', detaliiAltele: 'Please specify',
       btn: 'Send confirmation', trimitere: 'Sending...', eroare: 'Something went wrong. Please try again.',
-      okTitlu: 'Thank you!', ok1: 'Your confirmation has been sent successfully.', ok2: 'We can\'t wait to celebrate with you!',
+      okTitlu: 'Thank you!', ok1: 'Your confirmation has been sent successfully.', ok2: 'We can’t wait to celebrate with you!',
       refuzTitlu: 'Thank you!', refuz1: 'We have received your reply.', refuz2: 'We would have loved to see you, but we understand. Thank you for letting us know, and we send you all our love!',
-      sunati: 'Or call directly:'
+      sunati: 'Or call directly:',
+      evTitlu: 'Andrei & Andreea’s wedding',
+      evDetalii: 'Religious ceremony: 17:00, Orthodox Church “The Holy Four Martyrs”, Faleza Nord, Constanța. Reception: 19:30, Diplomatic Mamaia.'
     }
   };
 
   let limba = 'ro';
+  const $ = id => document.getElementById(id);
+  const form = $('rsvp');
 
-  const form = document.getElementById('rsvp');
-  const formView = document.getElementById('form-view');
-  const successView = document.getElementById('success-view');
-  const blocInsotitori = document.getElementById('bloc-insotitori');
-  const selectInsotitori = document.getElementById('insotitori');
-  const campuriInsotitori = document.getElementById('insotitori-campuri');
-  const detaliiWrap = document.getElementById('detalii-wrap');
-  const detaliiLabel = document.getElementById('detalii-label');
-  const nota = document.getElementById('nota');
-  const butonTrimite = document.getElementById('trimite');
-
-  function eVine() {
-    return form.prezenta.value === 'Da';
-  }
+  /* ---------- Formular ---------- */
+  const eVine = () => form.prezenta.value === 'Da';
 
   function actualizeazaInsotitori() {
     const vine = eVine();
-    blocInsotitori.classList.toggle('hidden', !vine);
-
-    const nr = vine ? Number(selectInsotitori.value) : 0;
-    campuriInsotitori.innerHTML = '';
+    const zona = $('insotitori-campuri');
+    const vechi = [...zona.querySelectorAll('input')].map(c => c.value);
+    $('bloc-insotitori').classList.toggle('hidden', !vine);
+    zona.innerHTML = '';
+    const nr = vine ? Number($('insotitori').value) : 0;
     for (let i = 1; i <= nr; i++) {
       const eticheta = document.createElement('label');
+      eticheta.className = 'eticheta';
+      eticheta.htmlFor = 'insotitor_' + i;
       eticheta.textContent = `${T[limba].insotitorLabel} ${i}`;
       const camp = document.createElement('input');
       camp.type = 'text';
-      camp.name = 'insotitor_' + i;
+      camp.id = camp.name = 'insotitor_' + i;
       camp.placeholder = T[limba].insotitorPh;
       camp.required = true;
-      eticheta.appendChild(camp);
-      campuriInsotitori.appendChild(eticheta);
+      camp.value = vechi[i - 1] || '';
+      zona.append(eticheta, camp);
     }
-  }
-
-  function actualizeazaDetalii() {
-    const valoare = form.alimentar.value;
-    const arataDetalii = valoare === 'Alergii / restricții' || valoare === 'Other';
-    detaliiWrap.classList.toggle('hidden', !arataDetalii);
-    detaliiLabel.textContent = valoare === 'Other'
-      ? T[limba].detaliiAltele
-      : T[limba].detaliiAlergii;
   }
 
   function actualizeazaAlimentar() {
     const vine = eVine();
-    const bloc = document.getElementById('alimentar-bloc');
-    bloc.classList.toggle('hidden', !vine);
-    bloc.querySelectorAll('input[name="alimentar"]').forEach((r, i) => {
-      r.required = vine && i === 0;
-    });
-    if (!vine) detaliiWrap.classList.add('hidden');
-    else actualizeazaDetalii();
+    const ales = form.alimentar.value;
+    const detalii = vine && (ales === 'Alergii / restricții' || ales === 'Other');
+    $('alimentar-bloc').classList.toggle('hidden', !vine);
+    form.alimentar[0].required = vine;
+    $('detalii-wrap').classList.toggle('hidden', !detalii);
+    form.detalii.required = detalii;
+    $('detalii-label').textContent = ales === 'Other' ? T[limba].detaliiAltele : T[limba].detaliiAlergii;
   }
 
+  /* ---------- Limba ---------- */
   function aplicaLimba(l) {
     limba = l;
     document.documentElement.lang = l;
-    const t = T[l];
-    document.querySelectorAll('[data-i18n]').forEach(el => {
-      const cheie = el.dataset.i18n;
-      if (t[cheie] === undefined) return;
-      if (el.tagName === 'A' || el.tagName === 'P' && t[cheie].includes('<br>')) {
-        el.innerHTML = t[cheie];
-      } else if (el.tagName === 'BUTTON' && el.id === 'trimite') {
-        el.textContent = t[cheie];
-      } else {
-        el.innerHTML = t[cheie];
-      }
+    document.querySelectorAll('[data-i18n]').forEach(el => { el.innerHTML = T[l][el.dataset.i18n]; });
+    document.querySelectorAll('[data-i18n-placeholder]').forEach(el => { el.placeholder = T[l][el.dataset.i18nPlaceholder]; });
+    for (const x of ['ro', 'en']) {
+      $('lang-' + x).classList.toggle('activ', x === l);
+      $('lang-' + x).setAttribute('aria-pressed', x === l);
+    }
+    $('cal-google').href = 'https://calendar.google.com/calendar/render?' + new URLSearchParams({
+      action: 'TEMPLATE', text: T[l].evTitlu, dates: EV_START + '/' + EV_FINAL, details: T[l].evDetalii, location: EV_LOC
     });
-    document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
-      el.placeholder = t[el.dataset.i18nPlaceholder];
-    });
-    document.getElementById('lang-ro').classList.toggle('activ', l === 'ro');
-    document.getElementById('lang-en').classList.toggle('activ', l === 'en');
     actualizeazaInsotitori();
     actualizeazaAlimentar();
   }
 
-  document.getElementById('lang-ro').addEventListener('click', () => aplicaLimba('ro'));
-  document.getElementById('lang-en').addEventListener('click', () => aplicaLimba('en'));
+  /* ---------- Calendar (17:00 - 23:00, ora Romaniei) ---------- */
+  const EV_START = '20270612T140000Z';
+  const EV_FINAL = '20270612T200000Z';
+  const EV_LOC = 'Biserica Ortodoxă Sfinții Patru Martiri, Faleza Nord, Constanța, România';
 
+  $('cal-apple').addEventListener('click', () => {
+    const curat = s => s.replace(/[\\;,]/g, m => '\\' + m);
+    const linie = s => s.match(/.{1,35}/gu).join('\r\n ');
+    const ics = [
+      'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Andrei si Andreea//Nunta//RO',
+      'BEGIN:VEVENT', 'UID:nunta-2027@andreisiandreea.com', 'DTSTAMP:20261228T000000Z',
+      'DTSTART:' + EV_START, 'DTEND:' + EV_FINAL,
+      linie('SUMMARY:' + curat(T[limba].evTitlu)),
+      linie('DESCRIPTION:' + curat(T[limba].evDetalii)),
+      linie('LOCATION:' + curat(EV_LOC)),
+      'END:VEVENT', 'END:VCALENDAR', ''
+    ].join('\r\n');
+    const url = URL.createObjectURL(new Blob([ics], { type: 'text/calendar;charset=utf-8' }));
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'nunta-andrei-andreea.ics';
+    document.body.append(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 10000);
+  });
+
+  $('lang-ro').addEventListener('click', () => aplicaLimba('ro'));
+  $('lang-en').addEventListener('click', () => aplicaLimba('en'));
   form.prezenta.forEach(r => r.addEventListener('change', () => { actualizeazaInsotitori(); actualizeazaAlimentar(); }));
-  selectInsotitori.addEventListener('change', actualizeazaInsotitori);
-  form.alimentar.forEach(r => r.addEventListener('change', actualizeazaDetalii));
-  actualizeazaInsotitori();
-  actualizeazaAlimentar();
+  $('insotitori').addEventListener('change', actualizeazaInsotitori);
+  form.alimentar.forEach(r => r.addEventListener('change', actualizeazaAlimentar));
+  aplicaLimba('ro');
 
-  form.addEventListener('submit', async function (e) {
+  /* ---------- Cele trei deschideri la derulare ---------- */
+  const foi = [...document.querySelectorAll('.foaie')];
+  const miscareRedusa = matchMedia('(prefers-reduced-motion: reduce)');
+  const intre = v => Math.min(1, Math.max(0, v));
+
+  function deseneaza() {
+    const vh = innerHeight;
+    foi.forEach((f, i) => {
+      if (!i) return;
+      const sus = f.getBoundingClientRect().top / vh;
+      f.style.setProperty('--arc', miscareRedusa.matches ? 0 : intre(sus));
+      if (f.classList.contains('ziua')) f.style.setProperty('--deschis', miscareRedusa.matches ? 1 : intre((.55 - sus) / .5));
+    });
+  }
+  function masoara() {
+    /* foile mai inalte decat ecranul se fixeaza abia dupa ce au fost citite pana jos */
+    foi.slice(0, -1).forEach(f => { f.style.top = Math.min(0, innerHeight - f.offsetHeight) + 'px'; });
+    deseneaza();
+  }
+  let asteapta = false;
+  addEventListener('scroll', () => {
+    if (asteapta) return;
+    asteapta = true;
+    requestAnimationFrame(() => { asteapta = false; deseneaza(); });
+  }, { passive: true });
+  addEventListener('resize', masoara);
+  new ResizeObserver(masoara).observe($('invitatia'));
+  masoara();
+
+  /* navigare cu tastatura: aduce in fata foaia care contine elementul selectat */
+  foi.slice(0, -1).forEach((f, i) => f.addEventListener('focusin', e => {
+    if (!e.target.matches(':focus-visible')) return;
+    const inceput = foi.slice(0, i).reduce((s, x) => s + x.offsetHeight, 0);
+    const y = e.target.getBoundingClientRect().top - f.getBoundingClientRect().top;
+    scrollTo(0, inceput + Math.max(0, Math.min(y - innerHeight / 2, f.offsetHeight - innerHeight)));
+  }));
+
+  /* ---------- Trimitere ---------- */
+  form.addEventListener('submit', async e => {
     e.preventDefault();
-
     const vine = eVine();
-    const insotitori = [];
-    if (vine) {
-      campuriInsotitori.querySelectorAll('input').forEach(c => {
-        if (c.value.trim()) insotitori.push(c.value.trim());
-      });
-    }
+    const insotitori = [...$('insotitori-campuri').querySelectorAll('input')].map(c => c.value.trim()).filter(Boolean);
 
     const date = new FormData();
     date.append('nume', form.nume.value.trim());
     date.append('prezenta', vine ? 'Vine' : 'Nu vine');
     date.append('numarPersoane', vine ? 1 + insotitori.length : 0);
     date.append('insotitori', insotitori.join(', '));
-    date.append('numarInsotitori', vine ? Number(selectInsotitori.value) : 0);
-    date.append('alimentar', form.alimentar.value);
-    date.append('detalii', detaliiWrap.classList.contains('hidden') ? '' : form.detalii.value.trim());
+    date.append('numarInsotitori', vine ? Number($('insotitori').value) : 0);
+    date.append('alimentar', vine ? form.alimentar.value : '');
+    date.append('detalii', $('detalii-wrap').classList.contains('hidden') ? '' : form.detalii.value.trim());
     date.append('limba', limba === 'ro' ? 'Română' : 'English');
 
-    butonTrimite.disabled = true;
-    nota.textContent = T[limba].trimitere;
-
+    $('trimite').disabled = true;
+    $('nota').textContent = T[limba].trimitere;
     try {
       await fetch(SCRIPT_URL, { method: 'POST', body: date, mode: 'no-cors' });
       if (!vine) {
-        successView.innerHTML = `<h2>${T[limba].refuzTitlu}</h2><p>${T[limba].refuz1}</p><p>${T[limba].refuz2}</p>`;
+        $('ok-titlu').dataset.i18n = 'refuzTitlu';
+        $('ok-1').dataset.i18n = 'refuz1';
+        $('ok-2').dataset.i18n = 'refuz2';
+        aplicaLimba(limba);
       }
-      document.body.classList.add('confirmat');
-      successView.classList.remove('hidden');
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      $('invitatia').classList.add('hidden');
+      $('success-view').classList.remove('hidden');
+      scrollTo(0, 0);
+      $('ok-titlu').focus({ preventScroll: true });
     } catch (err) {
-      nota.textContent = T[limba].eroare;
-      butonTrimite.disabled = false;
+      $('nota').textContent = T[limba].eroare;
+      $('trimite').disabled = false;
     }
   });
 </script>
