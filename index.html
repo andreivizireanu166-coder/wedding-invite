@@ -107,22 +107,28 @@
   .program { position: relative; z-index: 3; max-width: 820px; margin: 0 auto; background: var(--petala); padding: 8px 26px; border-radius: 22px; text-align: center; }
   .moment { padding: 32px 0; }
   .moment + .moment { border-top: 1px solid var(--contur); }
-  .ora { font-size: 50px; line-height: 1; font-feature-settings: "lnum"; }
-  .titlu { font-size: 29px; line-height: 1.2; margin: 12px 0 6px; }
-  .legatura, .cal a, .cal button {
+  .ora { font-size: 46px; line-height: 1; font-feature-settings: "lnum"; }
+  .titlu { font-size: 26px; line-height: 1.15; margin: 12px 0 14px; }
+  /* titlul ramane centrat, iar iconita sta lipita in stanga lui, pe acelasi rand */
+  .cu-semn { position: relative; display: inline-block; }
+  .semn { position: absolute; right: calc(100% + 9px); top: 50%; width: 46px; height: 46px; transform: translateY(-54%); }
+  .legatura {
     display: inline-flex; align-items: center; gap: 8px; min-height: 46px; margin-top: 12px;
     font: 500 19px/1.2 var(--serif); color: var(--verde);
     text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px;
   }
   .ic { width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.500; }
-  .cal { max-width: 820px; margin: 44px auto 0; text-align: center; }
-  .cal p { font-size: 24px; }
-  .cal div { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 4px; }
-  .cal a, .cal button {
-    padding: 0 24px; border: 1px solid var(--verde); border-radius: 999px;
-    background: none; text-decoration: none; cursor: pointer;
+  .cal { margin-top: 34px; text-align: center; }
+  .btn-cal {
+    display: inline-flex; align-items: center; justify-content: center; gap: 12px;
+    min-height: 56px; padding: 8px 30px; border: 1.500px solid var(--petala); border-radius: 999px;
+    font: 500 21px/1.2 var(--serif); color: var(--petala); text-decoration: none;
   }
-  .cal a:hover, .cal button:hover { background: var(--verde); color: var(--petala); }
+  @media (hover: hover) { .btn-cal:hover { background: var(--petala); color: var(--verde); } }
+  .btn-cal svg { width: 27px; height: 27px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.500; stroke-linejoin: round; stroke-linecap: round; }
+  .cal .cal-sfat { max-width: 21em; margin: 12px auto 0; font-size: 18px; line-height: 1.4; text-wrap: balance; }
+  .cal-sfat { display: none; }
+  .cu-google .cal-sfat { display: block; }
   .final { margin-top: 56px; text-align: center; font-size: clamp(29px, 7vw, 40px); font-style: italic; }
 
   /* ---------- 3. Confirmarea ---------- */
@@ -169,10 +175,10 @@
     text-align: center; color: var(--petala);
     background: radial-gradient(ellipse at 50% 35%, #35573f 0, var(--verde) 65%);
   }
-  #success-view svg { height: min(36vh, 330px); width: auto; }
+  #success-view > svg { height: min(36vh, 330px); width: auto; }
   #success-view h1 { font-size: clamp(50px, 14vw, 84px); line-height: 1.1; margin: 22px 0 14px; outline: none; }
-  #success-view p { max-width: 25em; font-size: 24px; line-height: 1.4; text-wrap: balance; }
-  #success-view p + p { margin-top: 12px; }
+  #success-view > p { max-width: 25em; font-size: 24px; line-height: 1.4; text-wrap: balance; }
+  #success-view > p + p { margin-top: 12px; }
 
   @media (min-width: 800px) {
     .nume { left: 7vw; right: auto; top: 50%; transform: translateY(-54%); text-align: left; font-size: clamp(96px, 11.600vw, 200px); line-height: .84; }
@@ -183,10 +189,14 @@
     .deruleaza { text-align: left; padding: 0 0 34px 7vw; right: auto; background: none; }
     .familii { grid-template-columns: 1fr 1fr; }
     .familie.nasi { grid-column: 1 / -1; }
-    .program { text-align: left; max-width: 1120px; display: grid; grid-template-columns: repeat(3, 1fr); padding: 14px 0; }
+    .program { max-width: 1120px; display: grid; grid-template-columns: repeat(3, 1fr); padding: 14px 0; }
     .moment { padding: 34px clamp(22px, 2.800vw, 38px); }
     .moment + .moment { border-top: 0; border-left: 1px solid var(--contur); }
     form { padding: 22px 44px 44px; }
+  }
+  @media (min-width: 800px) and (max-width: 1050px), (max-width: 379px) {
+    .titlu { font-size: 22px; }
+    .semn { width: 35px; height: 35px; right: calc(100% + 5px); }
   }
   @media (max-width: 520px) {
     .lang-switch { top: 8px; right: 8px; gap: 0; }
@@ -219,6 +229,9 @@
     <linearGradient id="g-spadix" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f6cf4a"/><stop offset=".5" stop-color="#e9b21d"/><stop offset="1" stop-color="#b97f0c"/></linearGradient>
     <linearGradient id="g-tulpina" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8fab6a"/><stop offset="1" stop-color="#4c6a39"/></linearGradient>
     <linearGradient id="g-frunza" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3f6a43"/><stop offset=".5" stop-color="#5d8a55"/><stop offset=".51" stop-color="#2f5538"/><stop offset="1" stop-color="#477349"/></linearGradient>
+    <linearGradient id="g-roz" x1=".1" y1="0" x2=".7" y2="1"><stop offset="0" stop-color="#f9a3a8"/><stop offset="1" stop-color="#e2596d"/></linearGradient>
+    <linearGradient id="g-albastru" x1=".1" y1="0" x2=".7" y2="1"><stop offset="0" stop-color="#8fc3e0"/><stop offset="1" stop-color="#3f7fae"/></linearGradient>
+    <linearGradient id="g-rose" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffc9bd"/><stop offset="1" stop-color="#f2818a"/></linearGradient>
     <linearGradient id="g-lat" x1=".1" y1="0" x2=".6" y2="1"><stop offset="0" stop-color="#e7c676"/><stop offset=".28" stop-color="#fbf0cb"/><stop offset=".5" stop-color="#e3bd62"/><stop offset=".78" stop-color="#c9993a"/><stop offset="1" stop-color="#f0d795"/></linearGradient>
     <linearGradient id="g-int" x1="0" y1="0" x2=".3" y2="1"><stop offset="0" stop-color="#b98a30"/><stop offset=".5" stop-color="#e0bb66"/><stop offset="1" stop-color="#f9ecc4"/></linearGradient>
     <clipPath id="g-trecere"><path d="M-200 -90h400V12h-400z"/></clipPath>
@@ -303,28 +316,36 @@
     <div class="program">
       <div class="moment">
         <p class="ora">14:30</p>
-        <h3 class="titlu" data-i18n="civila"></h3>
+        <h3 class="titlu"><span class="cu-semn"><svg class="semn" viewBox="0 0 72 72" aria-hidden="true"><g stroke="#2c4a3a" stroke-width="1.500" stroke-linejoin="round" stroke-linecap="round" fill="none">
+            <path d="M13 9H45L55 19V62H13Z" fill="#fff"/><path d="M45 9V19H55Z" fill="#f6d5cf"/>
+            <path d="M34 25C31.500 19.500 24 21.500 25 27C25.800 31 31 33.500 34 36.500C37 33.500 42.200 31 43 27C44 21.500 36.500 19.500 34 25Z" fill="url(#g-roz)" stroke="#2c4a3a" stroke-width="1.100"/>
+            <path d="M21 43H47M21 49H36"/><path stroke="#3f76a3" d="M20 56.500C23 52.500 25 53 24.500 56C26.500 53 28.500 53.500 28.500 56C30 54.500 32 54.500 34 56" stroke-width="1.200"/>
+            <path d="M39.500 57L42 49.500L60.500 31L65.500 36L47 54.500Z" fill="url(#g-albastru)" stroke="#2c4a3a"/><path d="M42 49.500L47 54.500M57 34.500L62 39.500" stroke="#2c4a3a" stroke-width="1.100"/><path d="M39.500 57L40.600 53.700L42.800 55.900Z" fill="#2c4a3a" stroke="none"/></g></svg><span data-i18n="civila"></span></span></h3>
         <p data-i18n="locCivila"></p>
         <a class="legatura" data-loc="44.1995152,28.6464442" data-nume="Casa Căsătoriilor Constanța" href="https://www.google.com/maps/place/Serviciul+de+stare+civil%C4%83+(Casa+C%C4%83s%C4%83toriilor)/@44.1994796,28.6455624,18z/data=!4m15!1m8!3m7!1s0x40bafabb3aef3845:0xbd03dd14bbba2240!2sBulevardul+Mamaia+193,+900565+Constan%C8%9Ba,+Romania!3b1!8m2!3d44.1994796!4d28.6468499!16s%2Fg%2F11m5q1zb4k!3m5!1s0x40bafb002e340859:0xa8ab753d733540dd!8m2!3d44.1995152!4d28.6464442!16s%2Fg%2F11x5dyq9k5?entry=ttu&amp;g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 18s6-5.6 6-10A6 6 0 0 0 4 8c0 4.400 6 10 6 10Z"/><circle cx="10" cy="8" r="2.200"/></svg><span data-i18n="harta"></span></a>
       </div>
       <div class="moment">
         <p class="ora">17:00</p>
-        <h3 class="titlu" data-i18n="cununie"></h3>
+        <h3 class="titlu"><span class="cu-semn"><svg class="semn" viewBox="0 0 72 72" aria-hidden="true"><g stroke="#2c4a3a" stroke-width="1.500" stroke-linejoin="round" stroke-linecap="round" fill="none">
+            <path d="M8 63V42H20V63ZM52 63V42H64V63Z" fill="#fdf0dc"/>
+            <path d="M20 63V33H52V63Z" fill="#fff8ea"/><path d="M27 33V26H45V33Z" fill="#fdf0dc"/>
+            <g fill="url(#g-albastru)" stroke="#2c4a3a" stroke-width="1.200"><path d="M27 26C22 19 32 17.500 36 10C40 17.500 50 19 45 26Z"/><path d="M9.500 42C6 37 12 35.500 14 31C16 35.500 22 37 18.500 42Z"/><path d="M53.500 42C50 37 56 35.500 58 31C60 35.500 66 37 62.500 42Z"/></g>
+            <path d="M36 10V2M33 4.800H39M14 31V25.500M12 27.500H16M58 31V25.500M56 27.500H60" stroke="#2c4a3a" stroke-width="1.400"/>
+            <path d="M30 63V52C30 44 42 44 42 52V63Z" fill="#c9825a"/><path d="M36 46V63"/>
+            <path d="M12.500 54V50C12.500 47.500 15.500 47.500 15.500 50V54ZM56.500 54V50C56.500 47.500 59.500 47.500 59.500 50V54Z" fill="#a9d3e6" stroke-width="1.100"/>
+            <circle cx="36" cy="39" r="2.600" fill="#ef8f98" stroke-width="1.100"/><path d="M4 63H68"/></g></svg><span data-i18n="cununie"></span></span></h3>
         <p data-i18n="locCununie"></p>
         <a class="legatura" data-loc="44.2105712,28.6463889" data-nume="Biserica Sfinții Patru Martiri" href="https://www.google.com/maps/place/Parohia+SF.+4+Martiri+De+La+Niculi%C5%A3el/@44.2105726,28.6438461,17z/data=!4m6!3m5!1s0x40bafa9e8d6256a7:0xb84df520df4a0946!8m2!3d44.2105712!4d28.6463889!16s%2Fg%2F1hc1tlkvb?entry=ttu&amp;g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 18s6-5.6 6-10A6 6 0 0 0 4 8c0 4.400 6 10 6 10Z"/><circle cx="10" cy="8" r="2.200"/></svg><span data-i18n="harta"></span></a>
       </div>
       <div class="moment">
         <p class="ora">19:30</p>
-        <h3 class="titlu" data-i18n="petrecere"></h3>
+        <h3 class="titlu"><span class="cu-semn"><svg class="semn" viewBox="0 0 72 72" aria-hidden="true"><g stroke="#2c4a3a" stroke-width="1.500" stroke-linejoin="round" stroke-linecap="round" fill="none">
+            <g transform="translate(23 43) rotate(16) scale(1.080)"><path d="M-7.500 -21H7.500C8.500 -8 6 0 0 2C-6 0 -8.500 -8 -7.500 -21Z" fill="#fff"/><path d="M-7.900 -13C-4 -15 3 -11 7.900 -13C7.600 -5 5 -.2 0 1.500C-5 -.2 -7.600 -5 -7.900 -13Z" fill="url(#g-rose)" stroke="#2c4a3a" stroke-width="1"/><path d="M0 2V21M-6.500 22C-4 20.500 4 20.500 6.500 22Z" fill="#fff"/><g fill="#fff" stroke="none"><circle cx="-2" cy="-6" r="1.100"/><circle cx="2.500" cy="-9" r="1"/><circle cx=".8" cy="-3" r=".8"/></g></g>
+            <g transform="translate(49 43) rotate(-16) scale(1.080)"><path d="M-7.500 -21H7.500C8.500 -8 6 0 0 2C-6 0 -8.500 -8 -7.500 -21Z" fill="#fff"/><path d="M-7.900 -13C-4 -15 3 -11 7.900 -13C7.600 -5 5 -.2 0 1.500C-5 -.2 -7.600 -5 -7.900 -13Z" fill="url(#g-rose)" stroke="#2c4a3a" stroke-width="1"/><path d="M0 2V21M-6.500 22C-4 20.500 4 20.500 6.500 22Z" fill="#fff"/><g fill="#fff" stroke="none"><circle cx="-2" cy="-6" r="1.100"/><circle cx="2.500" cy="-9" r="1"/><circle cx=".8" cy="-3" r=".8"/></g></g>
+            <path d="M36 4.500C34.600 1.500 30.500 2.600 31 5.700C31.400 8 34.300 9.300 36 11C37.700 9.300 40.600 8 41 5.700C41.500 2.600 37.400 1.500 36 4.500Z" fill="url(#g-roz)" stroke="#2c4a3a" stroke-width="1"/>
+            <g stroke-width="2"><path d="M22 11L24.500 14" stroke="#4f8ab5"/><path d="M50 11L47.500 14" stroke="#f0b323"/><path d="M14 17L17.500 18.500" stroke="#f0b323"/><path d="M58 17L54.500 18.500" stroke="#6fa45c"/></g><g stroke="none"><circle cx="15" cy="9" r="1.800" fill="#ef7f8c"/><circle cx="57" cy="9" r="1.800" fill="#9a7fc0"/><circle cx="8" cy="23" r="1.600" fill="#6fa45c"/><circle cx="64" cy="23" r="1.600" fill="#4f8ab5"/></g></g></svg><span data-i18n="petrecere"></span></span></h3>
         <p>Diplomatic Mamaia</p>
         <a class="legatura" data-loc="44.2644691,28.6201171" data-nume="Diplomatic Mamaia" href="https://www.google.com/maps/place/Diplomatic+Mamaia/@44.2646416,28.6012637,14z/data=!4m6!3m5!1s0x40baf12fe764cde1:0x2e708df967a9539!8m2!3d44.2644691!4d28.6201171!16s%2Fg%2F11d_232s21?entry=ttu&amp;g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 18s6-5.6 6-10A6 6 0 0 0 4 8c0 4.400 6 10 6 10Z"/><circle cx="10" cy="8" r="2.200"/></svg><span data-i18n="harta"></span></a>
-      </div>
-    </div>
-    <div class="cal">
-      <p data-i18n="calendar"></p>
-      <div>
-        <a id="cal-google" href="#" target="_blank" rel="noopener">Google Calendar</a>
-        <button type="button" id="cal-apple">Apple Calendar</button>
       </div>
     </div>
     <p class="final" data-i18n="final"></p>
@@ -376,6 +397,10 @@
       <button type="submit" id="trimite" data-i18n="btn"></button>
       <p class="nota" id="nota" role="status"></p>
     </form>
+    <div class="cal" id="cal-formular">
+      <a class="btn-cal" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.500h16v14H4zM4 11h16M8.500 3.500v5M15.500 3.500v5"/><path d="M12 18.300c-2-1.400-2.700-2.200-2.700-3.200 0-1.500 2-1.700 2.700-.4.7-1.300 2.700-1.100 2.700.4 0 1-.7 1.800-2.700 3.200Z"/></svg><span data-i18n="calendar"></span></a>
+      <!-- <p class="cal-sfat" data-i18n="calSfat"></p> -->
+    </div>
     <div class="contact">
       <p data-i18n="sunati"></p>
       <div>
@@ -392,6 +417,11 @@
   <h1 id="ok-titlu" tabindex="-1" data-i18n="okTitlu"></h1>
   <p id="ok-1" data-i18n="ok1"></p>
   <p id="ok-2" data-i18n="ok2"></p>
+    <div class="cal" id="cal-multumire">
+      <a class="btn-cal" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.500h16v14H4zM4 11h16M8.500 3.500v5M15.500 3.500v5"/><path d="M12 18.300c-2-1.400-2.700-2.200-2.700-3.200 0-1.500 2-1.700 2.700-.4.7-1.300 2.700-1.100 2.700.4 0 1-.7 1.800-2.700 3.200Z"/></svg><span data-i18n="calendar"></span></a>
+      <!-- MOMEMNTANNNN CA NU PREA IMI PLACE -->
+      <!-- <p class="cal-sfat" data-i18n="calSfat"></p> -->
+    </div>
 </section>
 
 <script>
@@ -421,8 +451,27 @@
       okTitlu: 'Mulțumim!', ok1: 'Confirmarea dumneavoastră a fost trimisă cu succes.', ok2: 'Abia așteptăm să sărbătorim împreună cu dumneavoastră!',
       refuzTitlu: 'Vă mulțumim!', refuz1: 'Am primit răspunsul dumneavoastră.', refuz2: 'Vă doream prezența, dar înțelegem. Vă mulțumim că ne-ați anunțat și vă trimitem toată dragostea noastră!',
       sunati: 'Sau sunați direct:',
+      calSfat: 'În Google Calendar, alegeți notificarea „cu 1 zi înainte”, apoi apăsați Salvați.',
       evTitlu: 'Nunta Andrei & Andreea',
-      evDetalii: 'Cununia civilă: ora 14:30, Serviciul de stare civilă (Casa Căsătoriilor), Bd. Mamaia nr. 193, Constanța. Cununia religioasă: ora 17:00, Biserica Ortodoxă „Sfinții Patru Martiri”, Faleza Nord, Constanța. Petrecerea: ora 19:30, Diplomatic Mamaia.'
+      evDetalii: `PROGRAM (12 iunie 2027)
+
+14:30 Cununia civilă
+Serviciul de stare civilă (Casa Căsătoriilor), Bd. Mamaia nr. 193, Constanța
+Harta: https://www.google.com/maps/search/?api=1&query=44.1995152,28.6464442
+
+17:00 Cununia religioasă
+Biserica Ortodoxă „Sfinții Patru Martiri”, Faleza Nord, Constanța
+Harta: https://www.google.com/maps/search/?api=1&query=44.2105712,28.6463889
+
+19:30 Petrecerea
+Diplomatic Mamaia
+Harta: https://www.google.com/maps/search/?api=1&query=44.2644691,28.6201171
+
+Contact
+Andrei: +44 7743 766157
+Andreea: +44 7724 769801
+
+Invitația: https://andreisiandreea.com`
     },
     en: {
       deruleaza: 'Scroll to open the invitation',
@@ -447,8 +496,27 @@
       okTitlu: 'Thank you!', ok1: 'Your confirmation has been sent successfully.', ok2: 'We can’t wait to celebrate with you!',
       refuzTitlu: 'Thank you!', refuz1: 'We have received your reply.', refuz2: 'We would have loved to see you, but we understand. Thank you for letting us know, and we send you all our love!',
       sunati: 'Or call directly:',
+      calSfat: 'In Google Calendar, set the notification to “1 day before”, then tap Save.',
       evTitlu: 'Andrei & Andreea’s wedding',
-      evDetalii: 'Civil ceremony: 14:30, Civil registry office (Casa Căsătoriilor), Bd. Mamaia nr. 193, Constanța. Religious ceremony: 17:00, Orthodox Church “The Holy Four Martyrs”, Faleza Nord, Constanța. Reception: 19:30, Diplomatic Mamaia.'
+      evDetalii: `SCHEDULE (12 June 2027, Romanian time)
+
+14:30 Civil ceremony
+Civil registry office (Casa Căsătoriilor), Bd. Mamaia nr. 193, Constanța, Romania
+Map: https://www.google.com/maps/search/?api=1&query=44.1995152,28.6464442
+
+17:00 Religious ceremony
+Orthodox Church “The Holy Four Martyrs”, Faleza Nord, Constanța, Romania
+Map: https://www.google.com/maps/search/?api=1&query=44.2105712,28.6463889
+
+19:30 Reception
+Diplomatic Mamaia
+Map: https://www.google.com/maps/search/?api=1&query=44.2644691,28.6201171
+
+Contact
+Andrei: +44 7743 766157
+Andreea: +44 7724 769801
+
+Invitation: https://andreisiandreea.com`
     }
   };
 
@@ -489,6 +557,7 @@
     form.alimentar[0].required = vine;
     $('detalii-wrap').classList.toggle('hidden', !detalii);
     form.detalii.required = detalii;
+    $('cal-formular').classList.toggle('hidden', form.prezenta.value === 'Nu');
     $('detalii-label').textContent = ales === 'Other' ? T[limba].detaliiAltele : T[limba].detaliiAlergii;
   }
 
@@ -502,39 +571,50 @@
       $('lang-' + x).classList.toggle('activ', x === l);
       $('lang-' + x).setAttribute('aria-pressed', x === l);
     }
-    $('cal-google').href = 'https://calendar.google.com/calendar/render?' + new URLSearchParams({
-      action: 'TEMPLATE', text: T[l].evTitlu, dates: EV_START + '/' + EV_FINAL, details: T[l].evDetalii, location: EV_LOC
-    });
+    actualizeazaCalendar();
     actualizeazaInsotitori();
     actualizeazaAlimentar();
   }
 
-  /* ---------- Calendar (14:30 - 23:00, ora Romaniei) ---------- */
-  const EV_START = '20270612T113000Z';
-  const EV_FINAL = '20270612T200000Z';
-  const EV_LOC = 'Casa Căsătoriilor, Bd. Mamaia nr. 193, Constanța, România';
+  /* ---------- Calendar: petrecerea 19:30 - 23:00, ora Romaniei; restul programului este in notite ----------
+     iPhone / iPad: fisierul nunta-ro.ics sau nunta-en.ics se deschide direct in Calendar, cu memento la 1 zi
+     Android:       aplicatia Google Calendar, iar daca lipseste, Google Calendar in browser
+     Calculator:    Google Calendar intr-un tab nou                                                          */
+  const UA = navigator.userAgent;
+  const E_APPLE = /iPhone|iPad|iPod/.test(UA) || (/Macintosh/.test(UA) && navigator.maxTouchPoints > 1);
+  const E_ANDROID = /Android/.test(UA);
+  const IN_ALTA_APLICATIE = /FBAN|FBAV|Instagram|; wv\)/.test(UA);
+  let areFisier = E_APPLE && location.protocol === 'https:';
 
-  $('cal-apple').addEventListener('click', () => {
-    const curat = s => s.replace(/[\\;,]/g, m => '\\' + m);
-    const linie = s => s.match(/.{1,35}/gu).join('\r\n ');
-    const ics = [
-      'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Andrei si Andreea//Nunta//RO',
-      'BEGIN:VEVENT', 'UID:nunta-2027@andreisiandreea.com', 'DTSTAMP:20261228T000000Z',
-      'DTSTART:' + EV_START, 'DTEND:' + EV_FINAL,
-      linie('SUMMARY:' + curat(T[limba].evTitlu)),
-      linie('DESCRIPTION:' + curat(T[limba].evDetalii)),
-      linie('LOCATION:' + curat(EV_LOC)),
-      'END:VEVENT', 'END:VCALENDAR', ''
-    ].join('\r\n');
-    const url = URL.createObjectURL(new Blob([ics], { type: 'text/calendar;charset=utf-8' }));
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = 'nunta-andrei-andreea.ics';
-    document.body.append(a);
-    a.click();
-    a.remove();
-    setTimeout(() => URL.revokeObjectURL(url), 10000);
-  });
+  function actualizeazaCalendar() {
+    const google = 'https://calendar.google.com/calendar/render?' + new URLSearchParams({
+      action: 'TEMPLATE', text: T[limba].evTitlu, dates: '20270612T163000Z/20270612T200000Z',
+      details: T[limba].evDetalii, location: 'Diplomatic Mamaia, Constanța, România'
+    });
+    let adresa = google, tabNou = true;
+    if (areFisier) {
+      const fisier = new URL('nunta-' + limba + '.ics', location.href).href;
+      const safari = !/CriOS|FxiOS|EdgiOS|OPiOS|GSA|FBAN|FBAV|Instagram/.test(UA) && /Safari/.test(UA);
+      adresa = safari ? fisier : fisier.replace(/^https:/, 'webcal:');
+      tabNou = false;
+    } else if (E_ANDROID && !IN_ALTA_APLICATIE) {
+      adresa = 'intent://' + google.replace('https://', '') +
+        '#Intent;scheme=https;package=com.google.android.calendar;S.browser_fallback_url=' + encodeURIComponent(google) + ';end';
+      tabNou = false;
+    }
+    document.body.classList.toggle('cu-google', !areFisier);
+    document.querySelectorAll('.btn-cal').forEach(a => {
+      a.href = adresa;
+      a.target = tabNou ? '_blank' : '_self';
+      a.rel = 'noopener';
+    });
+  }
+  /* daca fisierul de calendar nu a fost urcat pe site, iPhone-ul primeste varianta Google */
+  if (areFisier) {
+    fetch('nunta-ro.ics', { method: 'HEAD' }).then(r => r.ok, () => false).then(ok => {
+      if (!ok) { areFisier = false; actualizeazaCalendar(); }
+    });
+  }
 
   $('lang-ro').addEventListener('click', () => aplicaLimba('ro'));
   $('lang-en').addEventListener('click', () => aplicaLimba('en'));
@@ -545,10 +625,9 @@
 
   /* ---------- Harti: Apple Maps pe iPhone, aplicatia Google Maps pe Android, tab nou pe calculator ---------- */
   (() => {
-    const ua = navigator.userAgent;
-    const apple = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+    const apple = E_APPLE;
     /* browserele din Facebook si Instagram nu pot porni aplicatia direct, asa ca pastreaza linkul normal */
-    const android = /Android/.test(ua) && !/FBAN|FBAV|Instagram/.test(ua);
+    const android = E_ANDROID && !IN_ALTA_APLICATIE;
     if (!apple && !android) return;
     document.querySelectorAll('.legatura').forEach(a => {
       if (apple) {
@@ -619,6 +698,7 @@
     try {
       await fetch(SCRIPT_URL, { method: 'POST', body: date, mode: 'no-cors' });
       if (!vine) {
+        $('cal-multumire').classList.add('hidden');
         $('ok-titlu').dataset.i18n = 'refuzTitlu';
         $('ok-1').dataset.i18n = 'refuz1';
         $('ok-2').dataset.i18n = 'refuz2';
