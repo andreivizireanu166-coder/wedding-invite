@@ -1,0 +1,30 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Andrei si Andreea//Nunta//RO
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Andrei & Andreea’s wedding
+BEGIN:VEVENT
+UID:nunta-2027@andreisiandreea.com
+DTSTAMP:20261228T000000Z
+DTSTART:20270612T163000Z
+DTEND:20270613T010000Z
+SUMMARY:Andrei & Andreea’s wedding
+LOCATION:Diplomatic Mamaia\, Constanța\, România
+GEO:44.2644691;28.6201171
+DESCRIPTION:SCHEDULE (12 June 2027\, Romanian time)\n\n14:30 Civil ceremo
+ ny\nCivil registry office (Casa Căsătoriilor)\, Bd. Mamaia nr. 193\, Co
+ nstanța\, Romania\nMap: https://www.google.com/maps/search/?api=1&query=
+ 44.1995152\,28.6464442\n\n17:00 Religious ceremony\nOrthodox Church “Th
+ e Holy Four Martyrs”\, Faleza Nord\, Constanța\, Romania\nMap: https:/
+ /www.google.com/maps/search/?api=1&query=44.2105712\,28.6463889\n\n19:30 
+ Reception\nDiplomatic Mamaia\nMap: https://www.google.com/maps/search/?ap
+ i=1&query=44.2644691\,28.6201171\n\nContact\nAndrei: +44 7743 766157\nAnd
+ reea: +44 7724 769801\n\nInvitation: https://andreisiandreea.com
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P1D
+DESCRIPTION:Andrei & Andreea’s wedding
+END:VALARM
+END:VEVENT
+END:VCALENDAR
