@@ -84,9 +84,10 @@
   }
 
   /* ---------- 1. Invitatia ---------- */
-  .invitatie { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; background: var(--petala); padding: 20vh 26px 16vh; text-align: center; }
+  .invitatie { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; background: var(--petala); padding: 13vh 26px 15vh; text-align: center; }
   .intro { max-width: 21em; margin: 0 auto; font-size: clamp(25px, 6.4vw, 34px); line-height: 1.38; text-wrap: balance; }
-  .familii { max-width: 760px; width: 100%; margin: 60px auto 0; display: grid; gap: 34px; }
+  .verighete { display: block; flex: none; width: min(100%, 440px); height: auto; margin: 0 auto 34px; }
+  .familii { max-width: 760px; width: 100%; margin: 52px auto 0; display: grid; gap: 34px; }
   .familie b { display: block; font-weight: 500; font-size: 27px; letter-spacing: .06em; line-height: 1.3; }
   .familie span { font-size: 21px; }
   .nasi-text { display: block; font-style: italic; margin-bottom: 6px; }
@@ -182,8 +183,8 @@
     .deruleaza { text-align: left; padding: 0 0 34px 7vw; right: auto; background: none; }
     .familii { grid-template-columns: 1fr 1fr; }
     .familie.nasi { grid-column: 1 / -1; }
-    .program { text-align: left; max-width: 900px; display: grid; grid-template-columns: 1fr 1fr; padding: 14px 0; }
-    .moment { padding: 34px 44px; }
+    .program { text-align: left; max-width: 1120px; display: grid; grid-template-columns: repeat(3, 1fr); padding: 14px 0; }
+    .moment { padding: 34px clamp(22px, 2.800vw, 38px); }
     .moment + .moment { border-top: 0; border-left: 1px solid var(--contur); }
     form { padding: 22px 44px 44px; }
   }
@@ -218,6 +219,26 @@
     <linearGradient id="g-spadix" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f6cf4a"/><stop offset=".5" stop-color="#e9b21d"/><stop offset="1" stop-color="#b97f0c"/></linearGradient>
     <linearGradient id="g-tulpina" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8fab6a"/><stop offset="1" stop-color="#4c6a39"/></linearGradient>
     <linearGradient id="g-frunza" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3f6a43"/><stop offset=".5" stop-color="#5d8a55"/><stop offset=".51" stop-color="#2f5538"/><stop offset="1" stop-color="#477349"/></linearGradient>
+    <linearGradient id="g-lat" x1=".1" y1="0" x2=".6" y2="1"><stop offset="0" stop-color="#e7c676"/><stop offset=".28" stop-color="#fbf0cb"/><stop offset=".5" stop-color="#e3bd62"/><stop offset=".78" stop-color="#c9993a"/><stop offset="1" stop-color="#f0d795"/></linearGradient>
+    <linearGradient id="g-int" x1="0" y1="0" x2=".3" y2="1"><stop offset="0" stop-color="#b98a30"/><stop offset=".5" stop-color="#e0bb66"/><stop offset="1" stop-color="#f9ecc4"/></linearGradient>
+    <clipPath id="g-trecere"><path d="M-200 -90h400V12h-400z"/></clipPath>
+    <g id="inel" stroke="#80601f" stroke-width="1" stroke-linejoin="round">
+      <path d="M5.5 46.99A27 48 0 1 1 5.5 -46.99A27 48 0 0 0 5.5 46.99Z" fill="url(#g-int)"/>
+      <path d="M-0 50A29 50 0 0 1 0 -50L11 -50A29 50 0 0 1 11 50ZM5.5 46.99A27 48 0 0 0 5.5 -46.99A27 48 0 0 0 5.5 46.99Z" fill="url(#g-lat)" fill-rule="evenodd"/>
+      <path d="M-29 0A29 50 0 1 1 29 0A29 50 0 1 1 -29 0ZM-27 0A27 48 0 1 1 27 0A27 48 0 1 1 -27 0Z" fill="#fdf5da" fill-rule="evenodd" stroke-width=".6"/>
+    </g>
+    <g id="cala-linie" stroke="#4c6a39" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M0 -10C-7 -15 -12 -22 -11 -29C-10 -36 -4 -38 2 -40C7 -41 10 -43 13 -47C12.500 -42 15 -38 15.500 -32C16 -23 8 -14 0 -10Z" fill="#fff"/>
+      <path d="M0 -14C.5 -20 1.500 -25 3 -30" stroke="#e0a91b" stroke-width="3" fill="none"/>
+      <path d="M-11 -29C-12.500 -20 -5 -11 -1.500 0H1.500C4 -10 16.500 -19 15.500 -32C15 -24 9 -19.500 4 -18.500C-3 -17 -10 -21 -11 -29Z" fill="#f3f6ec"/>
+      <path d="M-5 -17C-3 -12 -1 -7 0 -1M6 -18.500C3.500 -13 1.500 -8 .5 -2" fill="none" stroke-width=".6"/>
+    </g>
+    <g id="panglica">
+      <path d="M-2 41C22 61 64 62 82 44C93 33 88 19 77 21C65 23 67 42 84 46C108 51 124 34 139 8" fill="none" stroke="#4c6a39" stroke-width="1.300" stroke-linecap="round"/>
+      <path d="M106 43C112 30 124 26 138 30C130 41 119 46 106 43Z" fill="#dde6d6" stroke="#4c6a39" stroke-width="1" stroke-linejoin="round"/>
+      <path d="M106 43C117 40 127 36 138 30" fill="none" stroke="#4c6a39" stroke-width=".7"/>
+      <use href="#cala-linie" transform="translate(139 8) rotate(27)"/>
+    </g>
     <g id="cala">
       <path d="M87,292 C94,420 92,640 78,980 L96,980 C110,640 110,420 103,292 Z" fill="url(#g-tulpina)"/>
       <path d="M96,232 C52,204 22,160 26,112 C29,70 70,52 108,44 C140,37 160,26 178,4 C176,30 190,58 194,92 C199,146 150,208 96,232 Z" fill="url(#g-in)"/>
@@ -257,6 +278,13 @@
 
   <!-- 1. INVITATIA -->
   <section class="foaie invitatie">
+    <svg class="verighete" viewBox="-176 -60 352 122" aria-hidden="true">
+      <use href="#panglica"/>
+      <use href="#panglica" transform="scale(-1 1)"/>
+      <use href="#inel" transform="translate(-26 0) rotate(-32)"/>
+      <use href="#inel" transform="scale(-1 1) translate(-26 0) rotate(-32)"/>
+      <g clip-path="url(#g-trecere)"><use href="#inel" transform="translate(-26 0) rotate(-32)"/></g>
+    </svg>
     <p class="intro" data-i18n="intro"></p>
     <div class="familii">
       <p class="familie"><b>VIZIREANU</b><span data-i18n="p1"></span></p>
@@ -274,16 +302,22 @@
     </div>
     <div class="program">
       <div class="moment">
+        <p class="ora">14:30</p>
+        <h3 class="titlu" data-i18n="civila"></h3>
+        <p data-i18n="locCivila"></p>
+        <a class="legatura" data-loc="44.1995152,28.6464442" data-nume="Casa Căsătoriilor Constanța" href="https://www.google.com/maps/place/Serviciul+de+stare+civil%C4%83+(Casa+C%C4%83s%C4%83toriilor)/@44.1994796,28.6455624,18z/data=!4m15!1m8!3m7!1s0x40bafabb3aef3845:0xbd03dd14bbba2240!2sBulevardul+Mamaia+193,+900565+Constan%C8%9Ba,+Romania!3b1!8m2!3d44.1994796!4d28.6468499!16s%2Fg%2F11m5q1zb4k!3m5!1s0x40bafb002e340859:0xa8ab753d733540dd!8m2!3d44.1995152!4d28.6464442!16s%2Fg%2F11x5dyq9k5?entry=ttu&amp;g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 18s6-5.6 6-10A6 6 0 0 0 4 8c0 4.400 6 10 6 10Z"/><circle cx="10" cy="8" r="2.200"/></svg><span data-i18n="harta"></span></a>
+      </div>
+      <div class="moment">
         <p class="ora">17:00</p>
         <h3 class="titlu" data-i18n="cununie"></h3>
         <p data-i18n="locCununie"></p>
-        <a class="legatura" href="https://www.google.com/maps/place/Parohia+SF.+4+Martiri+De+La+Niculi%C5%A3el/@44.2105726,28.6438461,17z/data=!4m6!3m5!1s0x40bafa9e8d6256a7:0xb84df520df4a0946!8m2!3d44.2105712!4d28.6463889!16s%2Fg%2F1hc1tlkvb?entry=ttu&amp;g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 18s6-5.6 6-10A6 6 0 0 0 4 8c0 4.400 6 10 6 10Z"/><circle cx="10" cy="8" r="2.200"/></svg><span data-i18n="harta"></span></a>
+        <a class="legatura" data-loc="44.2105712,28.6463889" data-nume="Biserica Sfinții Patru Martiri" href="https://www.google.com/maps/place/Parohia+SF.+4+Martiri+De+La+Niculi%C5%A3el/@44.2105726,28.6438461,17z/data=!4m6!3m5!1s0x40bafa9e8d6256a7:0xb84df520df4a0946!8m2!3d44.2105712!4d28.6463889!16s%2Fg%2F1hc1tlkvb?entry=ttu&amp;g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 18s6-5.6 6-10A6 6 0 0 0 4 8c0 4.400 6 10 6 10Z"/><circle cx="10" cy="8" r="2.200"/></svg><span data-i18n="harta"></span></a>
       </div>
       <div class="moment">
         <p class="ora">19:30</p>
         <h3 class="titlu" data-i18n="petrecere"></h3>
         <p>Diplomatic Mamaia</p>
-        <a class="legatura" href="https://www.google.com/maps/place/Diplomatic+Mamaia/@44.2646416,28.6012637,14z/data=!4m6!3m5!1s0x40baf12fe764cde1:0x2e708df967a9539!8m2!3d44.2644691!4d28.6201171!16s%2Fg%2F11d_232s21?entry=ttu&amp;g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 18s6-5.6 6-10A6 6 0 0 0 4 8c0 4.400 6 10 6 10Z"/><circle cx="10" cy="8" r="2.200"/></svg><span data-i18n="harta"></span></a>
+        <a class="legatura" data-loc="44.2644691,28.6201171" data-nume="Diplomatic Mamaia" href="https://www.google.com/maps/place/Diplomatic+Mamaia/@44.2646416,28.6012637,14z/data=!4m6!3m5!1s0x40baf12fe764cde1:0x2e708df967a9539!8m2!3d44.2644691!4d28.6201171!16s%2Fg%2F11d_232s21?entry=ttu&amp;g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 18s6-5.6 6-10A6 6 0 0 0 4 8c0 4.400 6 10 6 10Z"/><circle cx="10" cy="8" r="2.200"/></svg><span data-i18n="harta"></span></a>
       </div>
     </div>
     <div class="cal">
@@ -368,7 +402,9 @@
       deruleaza: 'Derulați pentru a deschide invitația',
       intro: 'Dragii noștri,<br>vă invităm să ne bucurăm împreună și să sărbătorim căsătoria noastră, cu binecuvântarea părinților noștri',
       p1: 'Stan și Nicoleta', p2: 'Ion și Ioana', nasi: 'și sub îndrumarea nașilor', p3: 'Ionuț și Florentina',
-      luna: 'Iunie 2027', cununie: 'Cununia religioasă',
+      luna: 'Iunie 2027', civila: 'Cununia civilă',
+      locCivila: 'Serviciul de stare civilă<br>(Casa Căsătoriilor)<br>Bd. Mamaia nr. 193, Constanța',
+      cununie: 'Cununia religioasă',
       locCununie: 'Biserica Ortodoxă „Sfinții Patru Martiri”<br>Faleza Nord, Constanța',
       harta: 'Vezi harta', petrecere: 'Petrecerea',
       calendar: 'Adaugă în calendar', final: 'Vă așteptăm cu drag!',
@@ -386,13 +422,15 @@
       refuzTitlu: 'Vă mulțumim!', refuz1: 'Am primit răspunsul dumneavoastră.', refuz2: 'Vă doream prezența, dar înțelegem. Vă mulțumim că ne-ați anunțat și vă trimitem toată dragostea noastră!',
       sunati: 'Sau sunați direct:',
       evTitlu: 'Nunta Andrei & Andreea',
-      evDetalii: 'Cununia religioasă: ora 17:00, Biserica Ortodoxă „Sfinții Patru Martiri”, Faleza Nord, Constanța. Petrecerea: ora 19:30, Diplomatic Mamaia.'
+      evDetalii: 'Cununia civilă: ora 14:30, Serviciul de stare civilă (Casa Căsătoriilor), Bd. Mamaia nr. 193, Constanța. Cununia religioasă: ora 17:00, Biserica Ortodoxă „Sfinții Patru Martiri”, Faleza Nord, Constanța. Petrecerea: ora 19:30, Diplomatic Mamaia.'
     },
     en: {
       deruleaza: 'Scroll to open the invitation',
       intro: 'Dear friends,<br>we invite you to join us in celebrating our marriage, with the blessing of our parents',
       p1: 'Stan and Nicoleta', p2: 'Ion and Ioana', nasi: 'and under the guidance of our godparents', p3: 'Ionuț and Florentina',
-      luna: 'June 2027', cununie: 'Religious ceremony',
+      luna: 'June 2027', civila: 'Civil ceremony',
+      locCivila: 'Civil registry office<br>(Casa Căsătoriilor)<br>Bd. Mamaia nr. 193, Constanța, Romania',
+      cununie: 'Religious ceremony',
       locCununie: 'Orthodox Church “The Holy Four Martyrs”<br>Faleza Nord, Constanța, Romania',
       harta: 'View map', petrecere: 'Reception',
       calendar: 'Add to calendar', final: 'We look forward to celebrating with you!',
@@ -410,7 +448,7 @@
       refuzTitlu: 'Thank you!', refuz1: 'We have received your reply.', refuz2: 'We would have loved to see you, but we understand. Thank you for letting us know, and we send you all our love!',
       sunati: 'Or call directly:',
       evTitlu: 'Andrei & Andreea’s wedding',
-      evDetalii: 'Religious ceremony: 17:00, Orthodox Church “The Holy Four Martyrs”, Faleza Nord, Constanța. Reception: 19:30, Diplomatic Mamaia.'
+      evDetalii: 'Civil ceremony: 14:30, Civil registry office (Casa Căsătoriilor), Bd. Mamaia nr. 193, Constanța. Religious ceremony: 17:00, Orthodox Church “The Holy Four Martyrs”, Faleza Nord, Constanța. Reception: 19:30, Diplomatic Mamaia.'
     }
   };
 
@@ -471,10 +509,10 @@
     actualizeazaAlimentar();
   }
 
-  /* ---------- Calendar (17:00 - 23:00, ora Romaniei) ---------- */
-  const EV_START = '20270612T140000Z';
+  /* ---------- Calendar (14:30 - 23:00, ora Romaniei) ---------- */
+  const EV_START = '20270612T113000Z';
   const EV_FINAL = '20270612T200000Z';
-  const EV_LOC = 'Biserica Ortodoxă Sfinții Patru Martiri, Faleza Nord, Constanța, România';
+  const EV_LOC = 'Casa Căsătoriilor, Bd. Mamaia nr. 193, Constanța, România';
 
   $('cal-apple').addEventListener('click', () => {
     const curat = s => s.replace(/[\\;,]/g, m => '\\' + m);
@@ -504,6 +542,24 @@
   $('insotitori').addEventListener('change', actualizeazaInsotitori);
   form.alimentar.forEach(r => r.addEventListener('change', actualizeazaAlimentar));
   aplicaLimba('ro');
+
+  /* ---------- Harti: Apple Maps pe iPhone, aplicatia Google Maps pe Android, tab nou pe calculator ---------- */
+  (() => {
+    const ua = navigator.userAgent;
+    const apple = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+    /* browserele din Facebook si Instagram nu pot porni aplicatia direct, asa ca pastreaza linkul normal */
+    const android = /Android/.test(ua) && !/FBAN|FBAV|Instagram/.test(ua);
+    if (!apple && !android) return;
+    document.querySelectorAll('.legatura').forEach(a => {
+      if (apple) {
+        a.href = 'https://maps.apple.com/?' + new URLSearchParams({ q: a.dataset.nume, ll: a.dataset.loc });
+      } else {
+        a.href = 'intent://' + a.href.replace('https://', '') +
+          '#Intent;scheme=https;package=com.google.android.apps.maps;S.browser_fallback_url=' + encodeURIComponent(a.href) + ';end';
+      }
+      a.removeAttribute('target');
+    });
+  })();
 
   /* ---------- Cele trei deschideri la derulare ---------- */
   const foi = [...document.querySelectorAll('.foaie')];
