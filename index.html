@@ -192,6 +192,11 @@
     form { padding: 22px 44px 44px; }
   }
   @media (max-width: 520px) {
+    .lang-switch { top: 8px; right: 8px; padding: 0; gap: 0; background: none; box-shadow: none; }
+    .lang-switch button { min-height: 32px; padding: 0 7px; gap: 4px; font-size: 12px; color: var(--petala); opacity: .7; }
+    .lang-switch button.activ { background: none; opacity: 1; text-decoration: underline; text-underline-offset: 4px; }
+    .lang-switch svg { width: 13px; height: 9px; border-radius: 1px; }
+    .nume { top: max(11%, 78px); }
     .optiuni.doua { grid-template-columns: 1fr; }
     .optiuni label { min-height: 48px; padding: 7px 14px; font-size: 19px; }
   }
