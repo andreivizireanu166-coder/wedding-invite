@@ -119,6 +119,7 @@
   }
   .ic { width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.500; }
   .cal { margin-top: 34px; text-align: center; }
+  #cal-multumire p { max-width: 20em; margin: 0 auto 16px; font-size: 20px; font-style: italic; line-height: 1.4; text-wrap: balance; }
   .btn-cal {
     display: inline-flex; align-items: center; justify-content: center; gap: 12px;
     min-height: 56px; padding: 8px 30px; border: 1.500px solid var(--petala); border-radius: 999px;
@@ -161,6 +162,10 @@
   #trimite:disabled { opacity: .65; cursor: wait; }
   .nota { text-align: center; }
   .nota:not(:empty) { margin-top: 14px; }
+  .rezerva {
+    display: flex; align-items: center; justify-content: center; min-height: 52px; margin-top: 12px; padding: 8px 20px;
+    font-weight: 500; text-decoration: none; color: var(--verde); border: 1.500px solid var(--verde); border-radius: 10px;
+  }
   .contact { margin-top: 42px; text-align: center; }
   .contact div { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px 30px; }
   .contact a { display: inline-flex; align-items: center; min-height: 44px; text-underline-offset: 5px; text-decoration-thickness: 1px; }
@@ -393,6 +398,7 @@
 
       <button type="submit" id="trimite" data-i18n="btn"></button>
       <p class="nota" id="nota" role="status"></p>
+      <a class="rezerva hidden" id="rezerva" target="_blank" rel="noopener" data-i18n="whatsapp"></a>
     </form>
     <div class="cal" id="cal-formular">
       <a class="btn-cal" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.500h16v14H4zM4 11h16M8.500 3.500v5M15.500 3.500v5"/><path d="M12 18.300c-2-1.400-2.700-2.200-2.700-3.200 0-1.500 2-1.700 2.700-.4.7-1.300 2.700-1.100 2.700.4 0 1-.7 1.800-2.700 3.200Z"/></svg><span data-i18n="calendar"></span></a>
@@ -414,6 +420,7 @@
   <p id="ok-1" data-i18n="ok1"></p>
   <p id="ok-2" data-i18n="ok2"></p>
     <div class="cal" id="cal-multumire">
+      <p data-i18n="calMultumire"></p>
       <a class="btn-cal" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.500h16v14H4zM4 11h16M8.500 3.500v5M15.500 3.500v5"/><path d="M12 18.300c-2-1.400-2.700-2.200-2.700-3.200 0-1.500 2-1.700 2.700-.4.7-1.300 2.700-1.100 2.700.4 0 1-.7 1.800-2.700 3.200Z"/></svg><span data-i18n="calendar"></span></a>
     </div>
 </section>
@@ -431,7 +438,7 @@
       cununie: 'Cununia religioasă',
       locCununie: 'Biserica Ortodoxă „Sfinții Patru Martiri”<br>Faleza Nord, Constanța',
       harta: 'Vezi harta', petrecere: 'Petrecerea',
-      calendar: 'Adaugă în calendar', final: 'Vă așteptăm cu drag!',
+      calendar: 'Adaugă în calendar', calMultumire: 'Dacă nu ați salvat încă data în calendar, o puteți face acum:', final: 'Vă așteptăm cu drag!',
       formTitlu: 'Confirmare prezență', hint: 'Vă rugăm să confirmați până la 11 mai',
       lblNume: 'Numele dumneavoastră', phNume: 'ex. Ion Popescu',
       lblVeniti: 'Veniți?', da: 'Da, vom veni', nu: 'Din păcate, nu',
@@ -441,7 +448,7 @@
       lblAlimentar: 'Preferințe alimentare',
       alFara: 'Fără restricții', alVeg: 'Vegetarian', alAlergii: 'Alergii / restricții (voi detalia mai jos)', alAltele: 'Other:',
       detaliiAlergii: 'Vă rugăm să detaliați alergiile sau restricțiile', detaliiAltele: 'Vă rugăm să specificați',
-      btn: 'Trimite confirmarea', trimitere: 'Se trimite...', eroare: 'A apărut o problemă. Vă rugăm să încercați din nou.',
+      btn: 'Trimite confirmarea', trimitere: 'Se trimite...', eroare: 'Confirmarea nu a putut fi trimisă. Încercați din nou sau trimiteți-ne răspunsul pe WhatsApp:', whatsapp: 'Trimite pe WhatsApp',
       okTitlu: 'Mulțumim!', ok1: 'Confirmarea dumneavoastră a fost trimisă cu succes.', ok2: 'Abia așteptăm să sărbătorim împreună cu dumneavoastră!',
       refuzTitlu: 'Vă mulțumim!', refuz1: 'Am primit răspunsul dumneavoastră.', refuz2: 'Vă doream prezența, dar înțelegem. Vă mulțumim că ne-ați anunțat și vă trimitem toată dragostea noastră!',
       sunati: 'Sau sunați direct pentru confirmare:',
@@ -475,7 +482,7 @@ Invitația: https://andreisiandreea.com`
       cununie: 'Religious ceremony',
       locCununie: 'Orthodox Church “The Holy Four Martyrs”<br>Faleza Nord, Constanța, Romania',
       harta: 'View map', petrecere: 'Reception',
-      calendar: 'Add to calendar', final: 'We look forward to celebrating with you!',
+      calendar: 'Add to calendar', calMultumire: 'If you haven’t saved the date in your calendar yet, you can do it now:', final: 'We look forward to celebrating with you!',
       formTitlu: 'RSVP', hint: 'Please confirm by 11 May',
       lblNume: 'Your name', phNume: 'e.g. John Smith',
       lblVeniti: 'Will you attend?', da: 'Yes, we will come', nu: 'Unfortunately, no',
@@ -485,7 +492,7 @@ Invitația: https://andreisiandreea.com`
       lblAlimentar: 'Food preferences',
       alFara: 'No restrictions', alVeg: 'Vegetarian', alAlergii: 'Allergies / restrictions (details below)', alAltele: 'Other:',
       detaliiAlergii: 'Please describe your allergies or restrictions', detaliiAltele: 'Please specify',
-      btn: 'Send confirmation', trimitere: 'Sending...', eroare: 'Something went wrong. Please try again.',
+      btn: 'Send confirmation', trimitere: 'Sending...', eroare: 'Your confirmation could not be sent. Try again, or send us your answer on WhatsApp:', whatsapp: 'Send on WhatsApp',
       okTitlu: 'Thank you!', ok1: 'Your confirmation has been sent successfully.', ok2: 'We can’t wait to celebrate with you!',
       refuzTitlu: 'Thank you!', refuz1: 'We have received your reply.', refuz2: 'We would have loved to see you, but we understand. Thank you for letting us know, and we send you all our love!',
       sunati: 'Or call us directly to confirm:',
@@ -669,6 +676,23 @@ Invitation: https://andreisiandreea.com`
   }));
 
   /* ---------- Trimitere ---------- */
+  /* scriptul Google raspunde "ok" doar dupa ce raspunsul a ajuns in tabel sau pe email */
+  async function trimite(date) {
+    for (let incercare = 0; incercare < 2; incercare++) {
+      const oprire = new AbortController();
+      const ceas = setTimeout(() => oprire.abort(), 25000);
+      try {
+        const r = await fetch(SCRIPT_URL, { method: 'POST', body: date, signal: oprire.signal });
+        if ((await r.text()).trim() === 'ok') return;
+      } catch (err) { /* mai incercam o data */ }
+      finally { clearTimeout(ceas); }
+      if (!incercare) await new Promise(gata => setTimeout(gata, 1500));
+    }
+    throw new Error('netrimis');
+  }
+  /* acelasi cod la retrimitere, ca raspunsul sa nu apara de doua ori in tabel */
+  let codRaspuns = '', continut = '';
+
   form.addEventListener('submit', async e => {
     e.preventDefault();
     const vine = eVine();
@@ -684,10 +708,15 @@ Invitation: https://andreisiandreea.com`
     date.append('detalii', $('detalii-wrap').classList.contains('hidden') ? '' : form.detalii.value.trim());
     date.append('limba', limba === 'ro' ? 'Română' : 'English');
 
+    const acum = [...date.values()].join('|');
+    if (acum !== continut) { continut = acum; codRaspuns = Date.now().toString(36) + Math.random().toString(36).slice(2, 10); }
+    date.append('id', codRaspuns);
+
+    $('rezerva').classList.add('hidden');
     $('trimite').disabled = true;
     $('nota').textContent = T[limba].trimitere;
     try {
-      await fetch(SCRIPT_URL, { method: 'POST', body: date, mode: 'no-cors' });
+      await trimite(date);
       if (!vine) {
         $('cal-multumire').classList.add('hidden');
         $('ok-titlu').dataset.i18n = 'refuzTitlu';
@@ -701,6 +730,18 @@ Invitation: https://andreisiandreea.com`
       $('ok-titlu').focus({ preventScroll: true });
     } catch (err) {
       $('nota').textContent = T[limba].eroare;
+      $('rezerva').href = 'https://wa.me/447743766157?text=' + encodeURIComponent([
+        'Confirmare nuntă',
+        'Nume: ' + date.get('nume'),
+        'Prezență: ' + date.get('prezenta'),
+        ...(vine ? [
+          'Nr. persoane total: ' + date.get('numarPersoane'),
+          'Însoțitori: ' + (date.get('insotitori') || '-'),
+          'Preferințe alimentare: ' + date.get('alimentar'),
+          'Detalii: ' + (date.get('detalii') || '-')
+        ] : [])
+      ].join('\n'));
+      $('rezerva').classList.remove('hidden');
       $('trimite').disabled = false;
     }
   });
