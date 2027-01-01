@@ -136,7 +136,8 @@
   /* ---------- 3. Confirmarea ---------- */
   .confirmare { background: var(--verde); color: var(--petala); padding: 21vh 18px 60px; min-height: 100vh; }
   .confirmare h2 { text-align: center; font-size: clamp(39px, 10vw, 60px); line-height: 1.1; }
-  .hint { text-align: center; margin-top: 10px; font-size: 21px; font-style: italic; }
+  .data-limita { white-space: nowrap; }
+  .hint { text-align: center; margin-top: 10px; font-size: min(21px, 5.600vw); font-style: italic; }
   form { max-width: 540px; margin: 38px auto 0; padding: 14px 24px 30px; background: var(--petala); color: var(--text); border-radius: 22px; }
   fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
   form fieldset { margin-top: 24px; }
@@ -443,8 +444,8 @@
     <div class="contact">
       <p data-i18n="sunati"></p>
       <div>
-        <a href="https://wa.me/447743766157" target="_blank" rel="noopener">Andrei +44 7743 766157</a>
-        <a href="https://wa.me/447724769801" target="_blank" rel="noopener">Andreea +44 7724 769801</a>
+        <a class="wa" data-numar="447743766157" href="https://wa.me/447743766157" target="_blank" rel="noopener">Andrei +44 7743 766157</a>
+        <a class="wa" data-numar="447724769801" href="https://wa.me/447724769801" target="_blank" rel="noopener">Andreea +44 7724 769801</a>
       </div>
     </div>
   </section>
@@ -472,7 +473,7 @@
       locCununie: 'Biserica Ortodoxă „Sfinții Patru Martiri”<br>Faleza Nord, Constanța',
       harta: 'Vezi harta', petrecere: 'Petrecerea',
       calendar: 'Adaugă în calendar', calText: 'Opțional, puteți adăuga acest eveniment special în calendarul dumneavoastră:', final: 'Vă așteptăm cu drag!',
-      formTitlu: 'Confirmare prezență', hint: 'Vă rugăm să confirmați până la data de 15 mai 2027',
+      formTitlu: 'Confirmare prezență', hint: 'Vă rugăm să confirmați până la data de <span class="data-limita">15 mai 2027</span>',
       lblNume: 'Numele dumneavoastră', phNume: 'ex. Ion Popescu',
       lblVeniti: 'Veniți?', da: 'Da, vom veni', nu: 'Din păcate, nu',
       lblInsotitori: 'Numărul de persoane care vă vor însoți',
@@ -516,7 +517,7 @@ Invitația: https://andreisiandreea.com`
       locCununie: 'Orthodox Church “The Holy Four Martyrs”<br>Faleza Nord, Constanța, Romania',
       harta: 'View map', petrecere: 'Reception',
       calendar: 'Add to calendar', calText: 'Optionally, you can add this special event to your calendar:', final: 'We look forward to celebrating with you!',
-      formTitlu: 'RSVP', hint: 'Please confirm by 15 May 2027',
+      formTitlu: 'RSVP', hint: 'Please confirm by <span class="data-limita">15 May 2027</span>',
       lblNume: 'Your name', phNume: 'e.g. John Smith',
       lblVeniti: 'Will you attend?', da: 'Yes, we will come', nu: 'Unfortunately, no',
       lblInsotitori: 'Number of guests joining you',
@@ -654,6 +655,20 @@ Invitation: https://andreisiandreea.com`
   form.alimentar.forEach(r => r.addEventListener('change', actualizeazaAlimentar));
   aplicaLimba('ro');
 
+  /* ---------- WhatsApp: pe telefon deschide direct conversatia in aplicatie, pe calculator intr-un tab nou ---------- */
+  function deschideWhatsapp(a, numar, text) {
+    const coada = text ? encodeURIComponent(text) : '';
+    const web = 'https://wa.me/' + numar + (coada && '?text=' + coada);
+    /* Android porneste direct aplicatia; daca lipseste, se deschide pagina WhatsApp.
+       Pe iPhone linkul wa.me este preluat direct de aplicatie. */
+    a.href = E_ANDROID && !IN_ALTA_APLICATIE
+      ? 'intent://send?phone=' + numar + (coada && '&text=' + coada) +
+        '#Intent;scheme=whatsapp;S.browser_fallback_url=' + encodeURIComponent(web) + ';end'
+      : web;
+    if (E_ANDROID || E_APPLE) a.removeAttribute('target');
+  }
+  document.querySelectorAll('.wa').forEach(a => deschideWhatsapp(a, a.dataset.numar));
+
   /* ---------- Harti: Apple Maps pe iPhone, aplicatia Google Maps pe Android, tab nou pe calculator ---------- */
   (() => {
     const apple = E_APPLE;
@@ -762,7 +777,7 @@ Invitation: https://andreisiandreea.com`
       $('ok-titlu').focus({ preventScroll: true });
     } catch (err) {
       $('nota').textContent = T[limba].eroare;
-      $('rezerva').href = 'https://wa.me/447743766157?text=' + encodeURIComponent([
+      deschideWhatsapp($('rezerva'), '447743766157', [
         'Confirmare nuntă',
         'Nume: ' + date.get('nume'),
         'Prezență: ' + date.get('prezenta'),
